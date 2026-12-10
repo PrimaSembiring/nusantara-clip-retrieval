@@ -1,8 +1,0 @@
-﻿pemeriksaan,status,bukti,sumber
-Gradien/pembaruan bobot hanya menggunakan bagian latih,TERVERIFIKASI UNTUK M2,audit_leakage.md menyatakan gradien hanya dari T_lat/E_lat; dev dipakai early stopping.,hasil_m2/audit_leakage.md
-Pemilihan hiperparameter menggunakan dev (bagian dari train),TERVERIFIKASI UNTUK M2,konfigurasi_terpilih.json dan v3_konfigurasi_terpilih.json menyatakan rerata skor dev seed 0-4.,hasil_m2/konfigurasi_terpilih.json; hasil_m2/v3_konfigurasi_terpilih.json
-Validation dipakai setelah konfigurasi dikunci sesuai alur M2,TERVERIFIKASI DENGAN PENGECUALIAN,Val dievaluasi setelah pelatihan; baseline M1 dihitung ulang di val dan ada val-peeking tingkat desain V3 sebagaimana hipotesis_v3.md.,hasil_m2/audit_leakage.md; hasil_m2/hipotesis_v3.md
-Skrip training M4 tidak memakai validation untuk gradien/tuning,BELUM DAPAT DIVERIFIKASI,"Perlu menelusuri fungsi training, sumber dataset, optimizer, dan pemanggilan validation pada skrip M4.",BELUM DAPAT DIVERIFIKASI — skrip M4 belum diberikan
-Test privat tidak digunakan untuk tuning/pemilihan model,BELUM DAPAT DIVERIFIKASI,Tidak ada riwayat akses/pengajuan test privat pada ZIP M2. Perlu log dan catatan proses dari tim.,Belum tersedia
-Checkpoint yang dipakai prediksi adalah V3 seed 0 konfigurasi ID 7,BELUM DAPAT DIVERIFIKASI,"M2 menetapkan V3 id_konfig=7, tetapi checkpoint dan skrip prediksi M4 belum dibuktikan saling terkait.",BELUM DAPAT DIVERIFIKASI — checkpoint M4 tidak disediakan
-Skrip prediksi M4 memuat checkpoint yang sama dengan yang diverifikasi,BELUM DAPAT DIVERIFIKASI,Perlu cocokkan path checkpoint pada skrip prediksi dengan SHA-256 artefak checkpoint.,Skrip prediksi M4 dan checkpoint

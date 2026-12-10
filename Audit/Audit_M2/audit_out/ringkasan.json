@@ -1,0 +1,12 @@
+{
+  "n_train": 2072,
+  "n_val": 275,
+  "gambar_identik_hash": 0,
+  "gambar_mirip_dhash": 1,
+  "caption_id_identik": 11,
+  "caption_id_mirip": 14,
+  "baris_val_bermasalah": 16,
+  "baris_val_bersih": 259,
+  "irisan_id_dengan_val": {},
+  "baris_kode_ditinjau": 13
+}

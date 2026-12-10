@@ -1,0 +1,9 @@
+,train,val
+n,2072.0,275.0
+caption_id kosong,0.0,0.0
+caption_en kosong,0.0,0.0
+id == en (identik),9.0,2.0
+id < 3 kata,16.0,0.0
+en < 3 kata,13.0,0.0
+median kata id,11.0,10.0
+median kata en,12.0,11.0

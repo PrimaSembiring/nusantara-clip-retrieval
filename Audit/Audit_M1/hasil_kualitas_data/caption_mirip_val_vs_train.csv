@@ -1,0 +1,16 @@
+val_file,val_caption,train_file,train_caption,cosine
+images/svl_142113168.jpg,"Mie Gacoan, mie pedas populer di Indonesia",images/svl_142113165.jpg,"Mie Gacoan, mie pedas populer di Indonesia",1.0
+images/svl_143496626.jpg,Barang-barang antik tradisional di pasar tradisional,images/svl_143496628.jpg,Barang-barang antik tradisional di pasar tradisional,1.0
+images/svl_147562988.jpg,Coto Makassar dengan kuah putih,images/svl_147562986.jpg,Coto Makassar dengan kuah putih,1.0
+images/svl_147563399.jpg,"Pantai Wohkudu, pantai yang terletak di antara dua tebing di pesisir selatan Pulau Jawa",images/svl_147563405.jpg,"Pantai Wohkudu, pantai yang terletak di antara dua tebing di pesisir selatan Pulau Jawa",1.0
+images/svl_147563385.jpg,Taman Nasional Bromo Tengger Semeru,images/svl_147563370.jpg,Taman Nasional Bromo Tengger Semeru,1.0
+images/svl_147563235.jpg,"Relief candi prambanan, candi umat hindu",images/svl_147563138.jpg,"Relief candi prambanan, candi umat hindu",1.0
+images/svl_147563196.jpg,"Desa adat Sade di Pulau Lombok, desa adat suku sasak yang masih mempertahankan rumah dan arsitektur tradisional suku sasak",images/svl_147563198.jpg,"Desa adat Sade di Pulau Lombok, desa adat suku sasak yang masih mempertahankan rumah dan arsitektur tradisional suku sasak",1.0
+images/svl_147563401.jpg,"Pantai Wohkudu, pantai yang terletak di antara dua tebing di pesisir selatan Pulau Jawa",images/svl_147563405.jpg,"Pantai Wohkudu, pantai yang terletak di antara dua tebing di pesisir selatan Pulau Jawa",1.0
+images/svl_147563431.jpg,"Kompleks Candi Prambanan, candi umat hindu di Yogyakarta",images/svl_147563094.jpg,"Kompleks Candi Prambanan, candi umat hindu di Yogyakarta",1.0
+images/svl_147563465.jpg,"Bakso, jenis bola daging yang lazim ditemukan pada masakan Indonesia",images/svl_147563269.jpg,"Bakso, jenis bola daging yang lazim ditemukan pada masakan Indonesia",1.0
+images/svl_147770359.jpg,"Monumen Solidaritas Asia Afrika adalah monumen yang terletak di Kota Bandung, Jawa Barat, untuk memperingati Konferensi Asia Afrika tahun 1955.",images/svl_147770358.jpg,"Monumen Solidaritas Asia Afrika adalah monumen yang terletak di Kota Bandung, Jawa Barat, untuk memperingati Konferensi Asia Afrika tahun 1955.",1.0
+images/svl_147525795.jpg,"Ayam goreng mentega, ayam yang digoreng dengan mentega dan bumbu seperti kecap, saus tiram, bawang putih, dan bawang bombai",images/svl_147525791.jpg,"Ayam goreng mentega, ayam yang digoreng dengan mentega dan bumbu seperti kecap, saus tiram, bawang putih, dan bawang bombay",0.957
+images/svl_147563112.jpg,kemeja batik khas indonesia,images/svl_147563116.jpg,kemeja-kemeja batik khas indonesia,0.947
+images/svl_144425439.jpg,"Sego Tempong adalah makanan khas Banyuwangi, Jawa Timur, yang terdiri dari nasi putih, sayuran rebus seperti kangkung, bayam, dan kacang panjang, lauk seperti ikan goreng, tahu, tempe, dan sambal khas yang sangat pedas.",images/svl_144425396.jpg,"Nasi Tempong adalah makanan khas Banyuwangi, Jawa Timur, yang terdiri dari nasi putih, sayuran rebus seperti kangkung dan kacang panjang, lauk seperti ayam goreng atau tahu, dan sambal khas yang sangat pedas",0.93
+images/svl_140084985.jpg,Pembakaran jenazah saat upacara pengabenan,images/svl_140084990.jpg,Upacara pembakaran jenazah atau pengabenan di Bali,0.911

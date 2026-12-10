@@ -1,0 +1,10 @@
+﻿pemeriksaan,jumlah,status_eksekusi,status_temuan
+image_id sama lintas split,0,SELESAI,TIDAK DITEMUKAN
+hash piksel identik lintas split,0,SELESAI,TIDAK DITEMUKAN
+caption ID identik — nilai unik,10,SELESAI,PERLU DITINJAU
+baris val caption ID identik,11,SELESAI,PERLU DITINJAU
+"caption ID Jaccard >= 0,80",15,SELESAI,PERLU DITINJAU
+"embedding cosine >= 0,95",6,SELESAI,PERLU DITINJAU
+"embedding cosine >= 0,90",23,SELESAI,PERLU DITINJAU
+pHash,825,SELESAI,PERLU DITINJAU
+proses penggunaan validation,3,SELESAI DITINJAU,BELUM LENGKAP — ada butir yang belum dapat diverifikasi

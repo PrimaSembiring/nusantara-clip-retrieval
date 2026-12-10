@@ -1,4 +1,0 @@
-﻿varian,id_argmax_rerata_skor_dev,skor_dev_rerata_maks,id_di_json,cocok,split_pemilih
-V1,9,0.3696,9,True,dev (bagian dari train)
-V2,43,0.3503,43,True,dev (bagian dari train)
-V3,7,0.3747,7,True,dev (bagian dari train)
