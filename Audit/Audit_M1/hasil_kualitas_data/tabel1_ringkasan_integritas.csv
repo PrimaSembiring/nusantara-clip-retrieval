@@ -1,0 +1,11 @@
+,nilai
+Jumlah baris (train/val),"(2072, 275)"
+Duplikat gambar dalam split,"(np.int64(0), np.int64(0))"
+Gambar sama antara train & val,0
+Pengulangan caption dalam split,"(np.int64(47), np.int64(1))"
+Caption identik tr&va (persis),10
+Caption identik tr&va (setelah normalisasi),10
+Baris train terlibat,18
+Baris val terlibat,11
+% val terlibat,4.0
+Caption_en identik tr&va,10

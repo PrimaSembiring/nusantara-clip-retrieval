@@ -1,0 +1,3 @@
+﻿split,jumlah_baris,image_id_unik,image_id_duplikat_internal,caption_id_kosong,baris_duplikat_penuh
+train,2072,2072,0,0,0
+validation,275,275,0,0,0

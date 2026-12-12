@@ -1,0 +1,8 @@
+﻿komponen,nilai,revision,status
+CLIP image encoder,sentence-transformers/clip-ViT-B-32,main,TERCATAT
+Preprocessing gambar,PIL.Image.open -> convert RGB -> SentenceTransformer image processor default; normalize_embeddings=True,,TERCATAT
+Fingerprint cache embedding,42e020204e22680596abe4d6b0f36df2fd60f4811886d7facda83c42d84cf1d4,,CACHE MISS — dihitung baru
+Sentence Transformers / Torch / Pillow,6.3.0 / 2.15.0+cpu / 12.3.0,,TERCATAT
+Model M4,,,BELUM DICATAT
+Preprocessing M4,,,BELUM DICATAT
+Revision sumber kode M4,,,BELUM DICATAT
