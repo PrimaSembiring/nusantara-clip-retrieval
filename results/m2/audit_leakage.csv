@@ -1,0 +1,10 @@
+pemeriksaan,nilai,keterangan
+image_id train ∩ val,0,harus 0
+caption ID identik latih ∩ dev (kelompok),0,harus 0
+baris latih yang caption ID-nya ada di val,18,informasi
+baris dev yang caption ID-nya ada di val,0,informasi
+baris val yang caption ID-nya ada di train,11,informasi (M1: 11)
+baris val yang caption EN-nya ada di train,11,informasi (M1: 11)
+"baris val dengan Jaccard kata caption ID >= 0,8 terhadap train (termasuk identik)",13,informasi
+"baris val dengan kosinus gambar >= 0,95 terhadap suatu gambar train",6,informasi
+"baris val dengan kosinus gambar >= 0,90 terhadap suatu gambar train",23,informasi

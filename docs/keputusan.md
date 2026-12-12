@@ -32,3 +32,14 @@ Catatan keputusan penting beserta alasannya.
 | Contoh query memakai `argsort` stabil, bukan seri pesimis | Mengikuti kode asli; bagian ini ilustrasi, bukan angka resmi, dan seri persis di galeri 2072 gambar praktis tidak terjadi |
 | Sel verifikasi di akhir notebook membandingkan hasil dengan angka asli dan **melaporkan** selisihnya, tidak menghentikan notebook | Run di GPU boleh berbeda di digit akhir; perbedaan dicatat, bukan disembunyikan. Hasil: identik (selisih 0) |
 | Cache tidak mencatat perangkat; saat ganti CPU ↔ GPU, folder `cache/` dihapus dulu | Kalau tidak, cache dari perangkat lama terbaca dan encoder tidak dijalankan di perangkat baru |
+
+## M2
+- Dua notebook resmi (adapter V1/V2 dan V3 guru) dilebur menjadi `notebooks/m2_adapter.ipynb`. Kode bersama dipindah ke `pipeline/` (`adapter.py`, `split.py`, `train.py`).
+- Nama bentrok setelah peleburan diganti: `infonce_v3`, `latih_v3`, `cari_v3`, `KISI_V3`, `DETIK_KISI_V3`, `biaya_latih_v3`. Logika tidak berubah.
+- Embedding dibangun ulang di CPU (`cache/`), pelatihan di GPU. Cache GPU lama tidak dipakai (alasan: lihat sel C3).
+- V2 memilih `wd 0,0` (id 42), resmi `wd 0,1` (id 43). Selisih skor dev sekitar 1e-4, jauh di bawah sd antar-seed, jadi dilaporkan sebagai seri statistik dan tidak dipaksa sama.
+- `dev_split.csv` identik dengan resmi pada `image_id`, `bagian`, `hash_mod_100`. Berkas resmi punya satu kolom tambahan (`kelompok_caption`), sehingga md5 berkas berbeda. Identitas dibuktikan pada isi.
+- Dihilangkan dari versi resmi: asersi md5 `hipotesis_v3.md` (berkas tidak ada di repo) dan uji kepekaan V3.
+- `torch.load(..., map_location="cpu")` ditambahkan karena bobot disimpan dari model GPU. Perangkat di metadata dibaca dari `cfg.DEVICE`.
+- Commit `2d8cc4f` menulis "identik dengan hasil resmi". Klaim itu terlalu kuat: epoch dan skor latih_sub sama, skor_dev berbeda 0,000753. Riwayat tidak ditulis ulang. Koreksi ada di sini dan di README.
+- Aturan "meyakinkan" (> 2 sd) dan CI95 bootstrap kadang tidak sejalan (mis. R@5/R@10 V3 − V1). Dasar klaim di laporan adalah CI95.
