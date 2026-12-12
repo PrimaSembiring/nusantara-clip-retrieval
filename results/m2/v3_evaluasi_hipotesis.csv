@@ -1,0 +1,6 @@
+hipotesis,pernyataan,hasil,terdukung
+H5a,"mAP@10 V3 − V1 >= +0,015 di kedua arah ID dan > 2 sd",gambar→teks ID: +0.0056 (belum meyakinkan); teks ID→gambar: +0.0003 (belum meyakinkan),False
+H5b,R@1 rerata V3 > V1 di kedua arah ID,gambar→teks ID: +0.0000 (belum meyakinkan); teks ID→gambar: -0.0044 (belum meyakinkan),False
+H5c,"dev: λ>0 terbaik − kontrol λ=0 terbaik >= 0,005","+0.0057 (dev, seed 0-4)",True
+H5d,selisih latih−dev V3 < kontrol λ=0,V3 0.4723 vs kontrol 0.5148,True
+H5e,EN identik; parameter = V1; waktu latih <= 2 x kontrol,assert EN lolos; 262144 parameter; 2.5 s vs kontrol 1.6 s,True

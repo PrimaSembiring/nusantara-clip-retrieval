@@ -1,0 +1,41 @@
+{
+  "milestone": "M2",
+  "varian": "V3 linear + guru EN",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "perangkat": "cuda",
+  "thread_torch": 1,
+  "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "torch": "2.13.0+cu132",
+  "numpy": "2.5.2",
+  "n_latih": 1740,
+  "n_dev": 332,
+  "n_val": 275,
+  "seri_skor": "pesimis",
+  "mode_utama": "ketat",
+  "md5_dev_split_csv": "524c42dfd96c1f66673192cc54523d46",
+  "md5_hasil_val_per_seed_csv (pembanding V1/V2)": "47a0e45de68c4311914923b0598a6398",
+  "V3": {
+    "id_konfig": 7,
+    "lr": 0.0003,
+    "wd": 0.1,
+    "tau": 0.05,
+    "lam": 1.0
+  },
+  "kontrol_lambda_0": {
+    "id_konfig": 1,
+    "lr": 0.0003,
+    "wd": 0.1,
+    "tau": 0.05,
+    "lam": 0.0
+  },
+  "detik_pencarian_kisi": 151.8,
+  "total_detik_notebook": 3546.1,
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}
