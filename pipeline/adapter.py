@@ -40,3 +40,19 @@ def terapkan(model, T):
     model.eval()
     perangkat = next(model.parameters()).device
     return model(torch.from_numpy(T).to(perangkat)).cpu().numpy()
+
+
+def infonce_v3(A, B, sama, tau):
+    # InfoNCE simetris antara A dan B (baris ke-i berpasangan). sama: matriks boolean pasangan yang di-mask.
+    logit = (A @ B.T / tau).masked_fill(sama, float("-inf"))
+    y = torch.arange(len(A), device=A.device)
+    return (F.cross_entropy(logit, y) + F.cross_entropy(logit.T, y)) / 2
+
+
+def mask_sama(*grups):
+    # True bila i != j dan salah satu grup sama
+    n = len(grups[0])
+    m = torch.zeros(n, n, dtype=torch.bool, device=grups[0].device)
+    for g in grups:
+        m |= g[:, None] == g[None, :]
+    return m & ~torch.eye(n, dtype=torch.bool, device=m.device)

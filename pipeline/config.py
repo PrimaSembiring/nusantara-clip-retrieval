@@ -38,3 +38,6 @@ DEV_PERSEN = 15                         # pilihan sendiri, bukan dari instruksi
 BATCH, MAKS_EPOCH, SABAR = 256, 300, 20
 N_BOOT = 2000
 KOL = ["R@1", "R@5", "R@10", "mAP@10"]
+
+# V3 
+LR, WD = 3e-4, 0.1     # V3: dikunci sebelum kisi tau x lambda (hipotesis_v3.md bagian 3)
