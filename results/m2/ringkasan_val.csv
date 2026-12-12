@@ -1,0 +1,97 @@
+varian,split,mode,arah,metrik,seed,rerata,sd,selisih_vs_baseline,CI95_bawah,CI95_atas,status
+Baseline M1,val,ketat,gambar→teks ID,R@1,0,0.21454545454545454,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks ID,R@5,0,0.37454545454545457,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks ID,R@10,0,0.5054545454545455,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks ID,mAP@10,0,0.29237373737373734,,0.0,,,pembanding
+V1 linear residual,val,ketat,gambar→teks ID,R@1,0-4,0.3236363636363636,0.013606026860996157,0.10909090909090907,0.05236363636363636,0.1658181818181818,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,gambar→teks ID,R@5,0-4,0.5956363636363636,0.0030424000964875144,0.22109090909090906,0.1628909090909091,0.28072727272727266,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,gambar→teks ID,R@10,0-4,0.7141818181818181,0.003252462512726932,0.20872727272727265,0.14616363636363638,0.2727272727272727,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,gambar→teks ID,mAP@10,0-4,0.44569725829725826,0.008054445401894506,0.15332352092352092,0.10392689033189033,0.20289393217893215,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,gambar→teks ID,R@1,0-4,0.28654545454545455,0.01529867924942736,0.07200000000000001,0.023272727272727275,0.12,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,gambar→teks ID,R@5,0-4,0.5927272727272728,0.019069251784911874,0.2181818181818182,0.16,0.27347272727272715,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,gambar→teks ID,R@10,0-4,0.7010909090909091,0.006504925025453932,0.1956363636363636,0.1352727272727273,0.2545454545454545,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,gambar→teks ID,mAP@10,0-4,0.41565079365079366,0.013019655265822551,0.12327705627705632,0.08066704906204905,0.1656668326118326,meyakinkan (> 2 sd)
+Baseline M1,val,ketat,gambar→teks EN,R@1,0,0.44,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks EN,R@5,0,0.7127272727272728,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks EN,R@10,0,0.8327272727272728,,0.0,,,pembanding
+Baseline M1,val,ketat,gambar→teks EN,mAP@10,0,0.5557907647907647,,0.0,,,pembanding
+V1 linear residual,val,ketat,gambar→teks EN,R@1,0-4,0.44000000000000006,6.206335383118183e-17,5.551115123125783e-17,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,gambar→teks EN,R@5,0-4,0.7127272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,gambar→teks EN,R@10,0-4,0.8327272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,gambar→teks EN,mAP@10,0-4,0.5557907647907647,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,gambar→teks EN,R@1,0-4,0.44000000000000006,6.206335383118183e-17,5.551115123125783e-17,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,gambar→teks EN,R@5,0-4,0.7127272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,gambar→teks EN,R@10,0-4,0.8327272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,gambar→teks EN,mAP@10,0-4,0.5557907647907647,0.0,0.0,,,identik dengan baseline (kewarasan)
+Baseline M1,val,ketat,teks ID→gambar,R@1,0,0.19636363636363635,,0.0,,,pembanding
+Baseline M1,val,ketat,teks ID→gambar,R@5,0,0.41818181818181815,,0.0,,,pembanding
+Baseline M1,val,ketat,teks ID→gambar,R@10,0,0.5054545454545455,,0.0,,,pembanding
+Baseline M1,val,ketat,teks ID→gambar,mAP@10,0,0.28300000000000003,,0.0,,,pembanding
+V1 linear residual,val,ketat,teks ID→gambar,R@1,0-4,0.3069090909090909,0.007966873563711497,0.11054545454545456,0.05745454545454546,0.16363636363636364,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,teks ID→gambar,R@5,0-4,0.6181818181818182,0.0036363636363636598,0.2,0.13818181818181818,0.26327272727272727,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,teks ID→gambar,R@10,0-4,0.7127272727272728,0.0025712973861328776,0.20727272727272728,0.14545454545454545,0.27054545454545453,meyakinkan (> 2 sd)
+V1 linear residual,val,ketat,teks ID→gambar,mAP@10,0-4,0.43852525252525254,0.004060297603485968,0.1555252525252525,0.10724367243867244,0.20358686868686865,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,teks ID→gambar,R@1,0-4,0.32145454545454544,0.011089418677801386,0.12509090909090909,0.07490909090909091,0.17745454545454545,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,teks ID→gambar,R@5,0-4,0.5985454545454546,0.011950310345567285,0.18036363636363645,0.12072727272727274,0.24145454545454548,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,teks ID→gambar,R@10,0-4,0.7010909090909092,0.011894856170033524,0.19563636363636372,0.1338181818181818,0.25674545454545444,meyakinkan (> 2 sd)
+V2 MLP residual,val,ketat,teks ID→gambar,mAP@10,0-4,0.43618874458874457,0.0030253705475973723,0.15318874458874454,0.10771535353535353,0.20093205627705626,meyakinkan (> 2 sd)
+Baseline M1,val,ketat,teks EN→gambar,R@1,0,0.38181818181818183,,0.0,,,pembanding
+Baseline M1,val,ketat,teks EN→gambar,R@5,0,0.6727272727272727,,0.0,,,pembanding
+Baseline M1,val,ketat,teks EN→gambar,R@10,0,0.7709090909090909,,0.0,,,pembanding
+Baseline M1,val,ketat,teks EN→gambar,mAP@10,0,0.5073419913419913,,0.0,,,pembanding
+V1 linear residual,val,ketat,teks EN→gambar,R@1,0-4,0.38181818181818183,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,teks EN→gambar,R@5,0-4,0.6727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,teks EN→gambar,R@10,0-4,0.7709090909090909,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,ketat,teks EN→gambar,mAP@10,0-4,0.5073419913419913,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,teks EN→gambar,R@1,0-4,0.38181818181818183,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,teks EN→gambar,R@5,0-4,0.6727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,teks EN→gambar,R@10,0-4,0.7709090909090909,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,ketat,teks EN→gambar,mAP@10,0-4,0.5073419913419913,0.0,0.0,,,identik dengan baseline (kewarasan)
+Baseline M1,val,longgar,gambar→teks ID,R@1,0,0.21454545454545454,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks ID,R@5,0,0.37454545454545457,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks ID,R@10,0,0.5054545454545455,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks ID,mAP@10,0,0.29354256854256855,,0.0,,,pembanding
+V1 linear residual,val,longgar,gambar→teks ID,R@1,0-4,0.3301818181818182,0.014177155410631222,0.11563636363636365,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,gambar→teks ID,R@5,0-4,0.5956363636363636,0.0030424000964875144,0.22109090909090906,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,gambar→teks ID,R@10,0-4,0.7141818181818181,0.003252462512726932,0.20872727272727265,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,gambar→teks ID,mAP@10,0-4,0.44915180375180375,0.008230265363821092,0.1556092352092352,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,gambar→teks ID,R@1,0-4,0.2923636363636363,0.01638382592882736,0.07781818181818179,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,gambar→teks ID,R@5,0-4,0.5927272727272728,0.019069251784911874,0.2181818181818182,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,gambar→teks ID,R@10,0-4,0.7010909090909091,0.006504925025453932,0.1956363636363636,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,gambar→teks ID,mAP@10,0-4,0.41892352092352086,0.013191694460918972,0.12538095238095232,,,meyakinkan (> 2 sd)
+Baseline M1,val,longgar,gambar→teks EN,R@1,0,0.44727272727272727,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks EN,R@5,0,0.7127272727272728,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks EN,R@10,0,0.8327272727272728,,0.0,,,pembanding
+Baseline M1,val,longgar,gambar→teks EN,mAP@10,0,0.5594271284271284,,0.0,,,pembanding
+V1 linear residual,val,longgar,gambar→teks EN,R@1,0-4,0.44727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,gambar→teks EN,R@5,0-4,0.7127272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,gambar→teks EN,R@10,0-4,0.8327272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,gambar→teks EN,mAP@10,0-4,0.5594271284271284,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,gambar→teks EN,R@1,0-4,0.44727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,gambar→teks EN,R@5,0-4,0.7127272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,gambar→teks EN,R@10,0-4,0.8327272727272728,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,gambar→teks EN,mAP@10,0-4,0.5594271284271284,0.0,0.0,,,identik dengan baseline (kewarasan)
+Baseline M1,val,longgar,teks ID→gambar,R@1,0,0.19636363636363635,,0.0,,,pembanding
+Baseline M1,val,longgar,teks ID→gambar,R@5,0,0.4218181818181818,,0.0,,,pembanding
+Baseline M1,val,longgar,teks ID→gambar,R@10,0,0.5054545454545455,,0.0,,,pembanding
+Baseline M1,val,longgar,teks ID→gambar,mAP@10,0,0.2835194805194805,,0.0,,,pembanding
+V1 linear residual,val,longgar,teks ID→gambar,R@1,0-4,0.3069090909090909,0.007966873563711497,0.11054545454545456,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,teks ID→gambar,R@5,0-4,0.6181818181818182,0.0036363636363636598,0.19636363636363635,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,teks ID→gambar,R@10,0-4,0.7127272727272728,0.0025712973861328776,0.20727272727272728,,,meyakinkan (> 2 sd)
+V1 linear residual,val,longgar,teks ID→gambar,mAP@10,0-4,0.4397373737373737,0.004060297603485977,0.1562178932178932,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,teks ID→gambar,R@1,0-4,0.32145454545454544,0.011089418677801386,0.12509090909090909,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,teks ID→gambar,R@5,0-4,0.6014545454545454,0.012753220303091013,0.17963636363636354,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,teks ID→gambar,R@10,0-4,0.7010909090909092,0.011894856170033524,0.19563636363636372,,,meyakinkan (> 2 sd)
+V2 MLP residual,val,longgar,teks ID→gambar,mAP@10,0-4,0.43681904761904766,0.003033104868378627,0.15329956709956716,,,meyakinkan (> 2 sd)
+Baseline M1,val,longgar,teks EN→gambar,R@1,0,0.38181818181818183,,0.0,,,pembanding
+Baseline M1,val,longgar,teks EN→gambar,R@5,0,0.6727272727272727,,0.0,,,pembanding
+Baseline M1,val,longgar,teks EN→gambar,R@10,0,0.7709090909090909,,0.0,,,pembanding
+Baseline M1,val,longgar,teks EN→gambar,mAP@10,0,0.508069264069264,,0.0,,,pembanding
+V1 linear residual,val,longgar,teks EN→gambar,R@1,0-4,0.38181818181818183,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,teks EN→gambar,R@5,0-4,0.6727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,teks EN→gambar,R@10,0-4,0.7709090909090909,0.0,0.0,,,identik dengan baseline (kewarasan)
+V1 linear residual,val,longgar,teks EN→gambar,mAP@10,0-4,0.508069264069264,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,teks EN→gambar,R@1,0-4,0.38181818181818183,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,teks EN→gambar,R@5,0-4,0.6727272727272727,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,teks EN→gambar,R@10,0-4,0.7709090909090909,0.0,0.0,,,identik dengan baseline (kewarasan)
+V2 MLP residual,val,longgar,teks EN→gambar,mAP@10,0-4,0.508069264069264,0.0,0.0,,,identik dengan baseline (kewarasan)

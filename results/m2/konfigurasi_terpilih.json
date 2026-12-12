@@ -1,0 +1,21 @@
+{
+  "dipilih_dengan": "rerata skor dev (mAP@10 dua arah ID, ketat) atas seed 0-4; val tidak dipakai",
+  "batch": 256,
+  "maks_epoch": 300,
+  "sabar": 20,
+  "optimizer": "AdamW",
+  "V1": {
+    "id_konfig": 9,
+    "lr": 0.0003,
+    "tau": 0.05,
+    "wd": 0.1,
+    "h": null
+  },
+  "V2": {
+    "id_konfig": 42,
+    "lr": 0.0003,
+    "tau": 0.02,
+    "wd": 0.0,
+    "h": 1024
+  }
+}
