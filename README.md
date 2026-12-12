@@ -4,14 +4,14 @@
 
 Given a photo from Indonesian culture (food, dance, architecture, textiles, …), find its caption. Given a caption, find the photo. Captions come in **Indonesian (ID)** and **English (EN)**. The main question is the **language gap**: how much worse retrieval gets when searching in Indonesian instead of English, and how to close it.
 
-> 🇮🇩 Ringkasan bahasa Indonesia ada di [bagian bawah](#ringkasan).
+> Ringkasan bahasa Indonesia ada di [bagian bawah](#ringkasan).
 
 ## Overview
 
 | Stage | Notebook | Description | Status |
 |---|---|---|---|
 | M1: Baseline | `notebooks/m1_baseline.ipynb` | Frozen CLIP encoders, 4 retrieval directions, Recall@K / mAP@10, language gap | done |
-| M2: Adapter | `notebooks/m2_adapter.ipynb` | Small trainable adapter on the Indonesian text side | planned |
+| M2: Adapter | `notebooks/m2_adapter.ipynb` | Small trainable adapter on the Indonesian text side | done |
 | M3: Hard cases | `notebooks/m3_kasus_sulit.ipynb` | Negation, relations, attributes, cultural markers | planned |
 | M4: Evaluation | `notebooks/m4_protokol.ipynb` | Evaluation protocol and reproduction script | planned |
 
