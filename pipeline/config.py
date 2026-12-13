@@ -41,3 +41,12 @@ KOL = ["R@1", "R@5", "R@10", "mAP@10"]
 
 # V3 
 LR, WD = 3e-4, 0.1     # V3: dikunci sebelum kisi tau x lambda (hipotesis_v3.md bagian 3)
+
+# --- M3: sistem terbaik M2 (V3 seed 0) dan uji kasus sulit ---
+HASIL_M2 = REPO / "results" / "m2"
+HASIL_M3 = REPO / "results" / "m3"
+KONFIG_V3 = HASIL_M2 / "v3_konfigurasi_terpilih.json"     # identik dengan resmi (md5 a4cab7eb...)
+BOBOT_V3 = REPO / "bobot" / "V3_seed0_resmi.pt"            # salinan berkas resmi (CPU, dikunci 19 Nov 2026); tidak di-commit
+BOBOT_V3_REPO = HASIL_M2 / "adapter" / "V3_seed0.pt"       # hasil latih ulang repo (GPU); hanya pembanding
+MD5_BOBOT_DIKUNCI = "400188592b9c5acc71cfbaeaa30fc4f4"     # md5 berkas resmi saat sistem dikunci
+SHA256_W_DIKUNCI = "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf"  # sidik isi tensor W resmi
