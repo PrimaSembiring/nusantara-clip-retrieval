@@ -37,6 +37,8 @@ cache_*/
 *.pth
 *.safetensors
 *.bin
+# salinan bobot resmi V3 (M3); tidak didistribusikan
+/bobot/
 
 # --- Hasil yang memuat caption atau gambar dataset (default tidak di-commit;
 #     diputuskan lagi saat repo dibuat publik) ---
