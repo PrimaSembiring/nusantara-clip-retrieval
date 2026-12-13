@@ -1,0 +1,9 @@
+hipotesis,pernyataan,"hasil (val, ketat, seed 0-4)",terdukung
+H0,arah EN identik dengan baseline,selisih = 0 (assert lolos),True
+H1a,"V1 naik >= 0,03 R@1 di kedua arah ID dan > 2 sd","{""gambar→teks ID"": 0.1091, ""teks ID→gambar"": 0.1105}",True
+H1b,"gap R@1 V1: g→t <= 0,195, t→g <= 0,155, keduanya > 0,10",g→t 0.1164; t→g 0.0749,False
+H1c,"sd antar-seed V1 <= 0,010 (R@1, arah ID)",sd maks 0.0136,False
+H2a,"V2 naik >= 0,03 R@1 di kedua arah ID","{""gambar→teks ID"": 0.072, ""teks ID→gambar"": 0.1251}",True
+H2b,"V2 tidak lebih baik secara meyakinkan dari V1 (|selisih| <= 0,02 atau belum meyakinkan)",gambar→teks ID: -0.0371 (meyakinkan (> 2 sd)); teks ID→gambar: +0.0145 (belum meyakinkan),True
+H2c,"sd V2 > sd V1, dan selisih latih−dev V2 > V1",sd maks V1 0.0136 vs V2 0.0153; latih−dev V1 0.5148 vs V2 0.5245,True
+H4,"latih satu seed < 60 s (perangkat cuda, mesin run ini)",V1 5.5 s; V2 3.5 s,True

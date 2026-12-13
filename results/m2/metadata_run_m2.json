@@ -1,0 +1,48 @@
+{
+  "milestone": "M2",
+  "pendekatan": "(c) adapter di sisi teks Indonesia",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "perangkat": "cuda",
+  "thread_cpu": 14,
+  "cpu": "x86_64",
+  "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "torch": "2.13.0+cu132",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "n_train": 2072,
+  "n_latih": 1740,
+  "n_dev": 332,
+  "n_val": 275,
+  "seri_skor": "pesimis",
+  "mode_utama": "ketat",
+  "embedding_dari_cache": true,
+  "md5_train_csv": "a8f6c20b72e57c5bb88d4de5b01eda24",
+  "md5_val_csv": "bedac07788a95f5051a58e98d8ed52c4",
+  "md5_dev_split_csv": "524c42dfd96c1f66673192cc54523d46",
+  "konfigurasi_terpilih": {
+    "V1": {
+      "id_konfig": 9,
+      "lr": 0.0003,
+      "tau": 0.05,
+      "wd": 0.1,
+      "h": null
+    },
+    "V2": {
+      "id_konfig": 42,
+      "lr": 0.0003,
+      "tau": 0.02,
+      "wd": 0.0,
+      "h": 1024
+    }
+  },
+  "detik_pencarian_kisi": 1471.3,
+  "total_detik_notebook": 1572.2,
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}
