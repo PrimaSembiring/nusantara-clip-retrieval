@@ -1,0 +1,16 @@
+no,image_id,kategori,peran,kelompok,jenis_kasus,query_id,query_en
+1,svl_143132036,kuliner,benar,-,-,penjepit ungu di atas kue mangkok merah muda,purple tongs on top of pink kue mangkok
+1,svl_143132036,kuliner,pengecoh_1,objek tunggal,atribut,penjepit ungu di atas kue mangkok hijau,purple tongs on top of green kue mangkok
+1,svl_143132036,kuliner,pengecoh_2,struktur,relasi,kue mangkok merah muda di atas penjepit ungu,pink kue mangkok on top of purple tongs
+2,svl_142113428,tarian,benar,-,-,penari berkostum biru di depan Candi Prambanan,dancers in blue costumes in front of Prambanan Temple
+2,svl_142113428,tarian,pengecoh_1,objek tunggal,penanda budaya,penari berkostum biru di depan Candi Borobudur,dancers in blue costumes in front of Borobudur Temple
+2,svl_142113428,tarian,pengecoh_2,struktur,relasi,Candi Prambanan di depan penari berkostum biru,Prambanan Temple in front of dancers in blue costumes
+3,svl_140084773,pakaian/tekstil,benar,-,-,penari Jawa dengan kemben hijau dan selendang merah muda,Javanese dancer with a green kemben and a pink shawl
+3,svl_140084773,pakaian/tekstil,pengecoh_1,objek tunggal,atribut,penari Jawa dengan kemben hijau dan selendang kuning,Javanese dancer with a green kemben and a yellow shawl
+3,svl_140084773,pakaian/tekstil,pengecoh_2,struktur,relasi,penari Jawa dengan kemben merah muda dan selendang hijau,Javanese dancer with a pink kemben and a green shawl
+4,svl_142644547,arsitektur/bangunan,benar,-,-,candi batu kuno dengan pengunjung di bawah langit mendung,ancient stone temple with visitors under a cloudy sky
+4,svl_142644547,arsitektur/bangunan,pengecoh_1,objek tunggal,atribut,candi batu kuno dengan pengunjung di bawah langit cerah,ancient stone temple with visitors under a clear sky
+4,svl_142644547,arsitektur/bangunan,pengecoh_2,struktur,negasi,candi batu kuno tanpa pengunjung di bawah langit mendung,ancient stone temple without visitors under a cloudy sky
+5,svl_146653585,wayang/seni,benar,-,-,dua ondel-ondel Betawi besar dengan kacamata,two large Betawi ondel-ondel with glasses
+5,svl_146653585,wayang/seni,pengecoh_1,objek tunggal,penanda budaya,dua ondel-ondel Bali besar dengan kacamata,two large Balinese ondel-ondel with glasses
+5,svl_146653585,wayang/seni,pengecoh_2,struktur,negasi,dua ondel-ondel Betawi besar tanpa kacamata,two large Betawi ondel-ondel without glasses
