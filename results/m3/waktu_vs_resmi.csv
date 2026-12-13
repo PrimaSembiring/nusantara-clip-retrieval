@@ -1,0 +1,6 @@
+,resmi (CPU),repo (cuda),rasio resmi/repo
+total notebook sampai metadata (s),31.8,5.2,6.12
+enkode cek 2072 ID + 2072 EN + 32 gambar (s),28.8,2.8,10.29
+1 query: encode ID + adapter (ms),8.9224,2.6028580014099134,3.43
+"adapter saja, 1 query (ms)",0.0164,0.02066850174742285,0.79
+skor vs galeri 2072 (ms),0.0099,0.010361998647567816,0.96

@@ -1,0 +1,10 @@
+butir,repo,resmi,selisih / catatan
+skor dev V3 (bobot resmi),0.374954,0.374954,+5.55e-17
+skor dev tanpa adapter,0.245281,0.245281,+0.00e+00
+sha256 tensor W,67a14aed41d3,67a14aed41d3,sama
+md5 pembekuan,cocok,ea3533fd / 14c0c62b,
+lolos V3 (ID),6/10,6/10,
+lolos objek tunggal / struktur,2/5 / 4/5,2/5 / 4/5,
+status lolos per baris,sama 10/10,,
+"maks |selisih P| (benar, pengecoh)",8.52e-07,,pembulatan resmi 6 desimal
+maks |selisih Δkos|,3.74e-07,,

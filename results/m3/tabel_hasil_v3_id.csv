@@ -1,0 +1,11 @@
+no,image_id,kelompok,jenis_kasus,query_benar,query_pengecoh,P_benar,P_pengecoh,delta_kos,lolos,nyaris_seri
+1,svl_143132036,objek tunggal,atribut,penjepit ungu di atas kue mangkok merah muda,penjepit ungu di atas kue mangkok hijau,0.46620985151576255,0.15582819679599313,0.05479408800601959,True,False
+1,svl_143132036,struktur,relasi,penjepit ungu di atas kue mangkok merah muda,kue mangkok merah muda di atas penjepit ungu,0.46620985151576255,0.37796195168824437,0.010492116212844849,True,False
+2,svl_142113428,objek tunggal,penanda budaya,penari berkostum biru di depan Candi Prambanan,penari berkostum biru di depan Candi Borobudur,0.3338756435270306,0.44878910241018305,-0.014789223670959473,False,False
+2,svl_142113428,struktur,relasi,penari berkostum biru di depan Candi Prambanan,Candi Prambanan di depan penari berkostum biru,0.3338756435270306,0.21733525406278636,0.021466374397277832,True,False
+3,svl_140084773,objek tunggal,atribut,penari Jawa dengan kemben hijau dan selendang merah muda,penari Jawa dengan kemben hijau dan selendang kuning,0.32466372146266637,0.33676712431197237,-0.0018300861120224,False,True
+3,svl_140084773,struktur,relasi,penari Jawa dengan kemben hijau dan selendang merah muda,penari Jawa dengan kemben merah muda dan selendang hijau,0.32466372146266637,0.3385691542253612,-0.00209692120552063,False,True
+4,svl_142644547,objek tunggal,atribut,candi batu kuno dengan pengunjung di bawah langit mendung,candi batu kuno dengan pengunjung di bawah langit cerah,0.4079065699632707,0.3340668542336293,0.009984850883483887,True,True
+4,svl_142644547,struktur,negasi,candi batu kuno dengan pengunjung di bawah langit mendung,candi batu kuno tanpa pengunjung di bawah langit mendung,0.4079065699632707,0.25802657580310007,0.022898778319358826,True,False
+5,svl_146653585,objek tunggal,penanda budaya,dua ondel-ondel Betawi besar dengan kacamata,dua ondel-ondel Bali besar dengan kacamata,0.2017426006834846,0.6594386890658676,-0.05921981856226921,False,False
+5,svl_146653585,struktur,negasi,dua ondel-ondel Betawi besar dengan kacamata,dua ondel-ondel Betawi besar tanpa kacamata,0.2017426006834846,0.13881871025064788,0.01869118958711624,True,False

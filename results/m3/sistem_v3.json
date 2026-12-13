@@ -1,0 +1,51 @@
+{
+  "sistem": "V3 linear + guru EN, seed 0 (sistem terbaik M2, dikunci 19 Nov 2026)",
+  "konfigurasi": {
+    "id_konfig": 7,
+    "lr": 0.0003,
+    "wd": 0.1,
+    "tau": 0.05,
+    "lam": 1.0
+  },
+  "berkas": "bobot/V3_seed0_resmi.pt",
+  "md5_berkas": "400188592b9c5acc71cfbaeaa30fc4f4",
+  "md5_sama_dengan_dikunci": true,
+  "sha256_tensor_W": "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf",
+  "sha256_sama_dengan_dikunci": true,
+  "norma_frobenius_W": 17.785383224487305,
+  "skala_softmax": 20.0,
+  "alasan_skala": "s = 1/tau = 20, tau = 0,05 adalah suhu InfoNCE yang dipakai melatih V3 (v3_konfigurasi_terpilih.json), jadi softmax(s*cos) adalah skala yang dioptimalkan sistem ini. Skala CLIP 100 tidak dipakai karena jalur ID (encoder distilasi + adapter) tidak dilatih dengan skala itu. Ditetapkan sebelum query kasus sulit ditulis; tidak disetel di val maupun di kasus sulit. Status lolos (argmax) tidak bergantung pada skala.",
+  "verifikasi_dev": {
+    "split": "dev (bagian train, 332)",
+    "arah": "mAP@10 rerata dua arah ID, ketat",
+    "seed": 0,
+    "V3": 0.37495398259705487,
+    "acuan_resmi": 0.3749539825970548,
+    "tanpa_adapter": 0.245281124497992,
+    "acuan_resmi_tanpa_adapter": 0.245281124497992
+  },
+  "selisih_encoder_vs_cache": {
+    "teks_id (2072)": 4.470348358154297e-07,
+    "teks_en (2072)": 1.1622905731201172e-06,
+    "gambar (32 dev)": 2.5033950805664062e-06
+  },
+  "detik_enkode_cek": 2.8,
+  "latensi_ms_median": {
+    "ms_encode_id_plus_adapter_1_query": 2.6028580014099134,
+    "ms_adapter_saja_1_query": 0.02066850174742285,
+    "ms_skor_vs_galeri_train_2072": 0.010361998647567816
+  },
+  "perangkat_encoder": "cuda",
+  "lingkungan": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cu132",
+    "sentence_transformers": "6.3.0",
+    "thread_cpu": 14,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}

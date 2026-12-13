@@ -1,0 +1,44 @@
+{
+  "milestone": "M3",
+  "sistem": "V3 linear + guru EN, seed 0 (dikunci 19 Nov 2026)",
+  "sidik_bobot": {
+    "berkas": "bobot/V3_seed0_resmi.pt",
+    "md5_berkas": "400188592b9c5acc71cfbaeaa30fc4f4",
+    "md5_sama_dengan_dikunci": true,
+    "sha256_tensor_W": "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf",
+    "sha256_sama_dengan_dikunci": true,
+    "norma_frobenius_W": 17.785383224487305
+  },
+  "split": "train (bagian dev; val dan test tidak dipakai)",
+  "seed": 0,
+  "arah": "gambar→teks (utama, softmax atas 3 kandidat); teks→gambar (pelengkap, galeri train 2072)",
+  "jalur": [
+    "V3 (ID)",
+    "baseline M1 (ID)",
+    "CLIP (EN)"
+  ],
+  "skala_softmax": 20.0,
+  "aturan_lolos": "kos(benar) > kos(pengecoh); seri = gagal",
+  "pembekuan": {
+    "waktu": "2026-11-26 20:07:22 WIB",
+    "md5": {
+      "rancangan_kasus_sulit.md": "ea3533fd762909c64a801b5a81091db0",
+      "kasus_sulit.csv": "14c0c62b2cdf1919f52eac9e70d16eed"
+    },
+    "catatan": "dibekukan sebelum sistem dijalankan pada query kasus sulit"
+  },
+  "perangkat": "cuda",
+  "lingkungan": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cu132",
+    "sentence_transformers": "6.3.0",
+    "thread_cpu": 14,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "total_detik_notebook": 5.2,
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}

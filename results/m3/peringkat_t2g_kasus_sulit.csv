@@ -1,0 +1,16 @@
+no,peran,jenis_kasus,CLIP (EN),V3 (ID),baseline M1 (ID)
+1,benar,-,43.0,7.0,2.0
+1,pengecoh_1,atribut,330.0,41.0,49.0
+1,pengecoh_2,relasi,12.0,8.0,2.0
+2,benar,-,1.0,4.0,13.0
+2,pengecoh_1,penanda budaya,1.0,1.0,1.0
+2,pengecoh_2,relasi,1.0,5.0,20.0
+3,benar,-,4.0,12.0,63.0
+3,pengecoh_1,atribut,19.0,23.0,131.0
+3,pengecoh_2,relasi,4.0,11.0,73.0
+4,benar,-,4.0,21.0,24.0
+4,pengecoh_1,atribut,9.0,24.0,52.0
+4,pengecoh_2,negasi,1.0,42.0,18.0
+5,benar,-,166.0,1206.0,915.0
+5,pengecoh_1,penanda budaya,90.0,123.0,375.0
+5,pengecoh_2,negasi,257.0,1647.0,1339.0
