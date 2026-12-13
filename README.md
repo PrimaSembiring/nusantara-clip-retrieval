@@ -12,7 +12,7 @@ Given a photo from Indonesian culture (food, dance, architecture, textiles, …)
 |---|---|---|---|
 | M1: Baseline | `notebooks/m1_baseline.ipynb` | Frozen CLIP encoders, 4 retrieval directions, Recall@K / mAP@10, language gap | done |
 | M2: Adapter | `notebooks/m2_adapter.ipynb` | Small trainable adapter on the Indonesian text side | done |
-| M3: Hard cases | `notebooks/m3_kasus_sulit.ipynb` | Negation, relations, attributes, cultural markers | planned |
+| M3: Hard cases | `notebooks/m3_kasus_sulit.ipynb` | Negation, relations, attributes, cultural markers | done |
 | M4: Evaluation | `notebooks/m4_protokol.ipynb` | Evaluation protocol and reproduction script | planned |
 
 ## Task
@@ -35,18 +35,26 @@ nusantara-clip-retrieval/
 │   ├── config.py             #   paths, seed, models, device
 │   ├── data.py               #   data loading + train/val leakage checks
 │   ├── embedding.py          #   frozen encoders + .npy embedding cache
-│   └── metrics.py            #   Recall@K, mAP@10 (pessimistic ties), bootstrap CI
+│   ├── metrics.py            #   Recall@K, mAP@10 (pessimistic ties), bootstrap CI
+│   ├── split.py              #   deterministic dev split (M2)
+│   ├── adapter.py            #   residual adapters + masked InfoNCE loss (M2)
+│   ├── train.py              #   training loop with early stopping on dev (M2)
+│   └── sistem.py             #   the locked M2 system as reusable functions: search, candidate scores (M3+)
 ├── notebooks/
-│   └── m1_baseline.ipynb     # M1: audit, embeddings, results, examples, diagnostic, verification
+│   ├── m1_baseline.ipynb     # M1: audit, embeddings, results, examples, diagnostic, verification
+│   ├── m2_adapter.ipynb      # M2: adapter variants V1-V3, seeds 0-4
+│   └── m3_kasus_sulit.ipynb  # M3: hard-case test of the locked system, verification vs original run
 ├── results/
-│   └── m1/                   # aggregate tables: metrics, language gap, audit, run metadata
+│   ├── m1/                   # aggregate tables: metrics, language gap, audit, run metadata
+│   ├── m2/                   # aggregate tables per variant and seed
+│   └── m3/                   # frozen hard-case design + result tables
 ├── docs/
 │   └── keputusan.md          # decision log with reasons (Indonesian)
 ├── requirements.txt
 └── README.md
 ```
 
-Not in the repository: the dataset (`data/`, a symlink), the embedding cache (`cache/`), and result files that contain dataset captions.
+Not in the repository: the dataset (`data/`, a symlink), the embedding cache (`cache/`), model weights (`*.pt`, including `bobot/`), and result files that contain dataset captions or images.
 
 ## Setup
 
@@ -59,6 +67,12 @@ ln -s /path/to/sea-vl-indonesian data      # must contain train.csv, val.csv and
 ```
 
 Then open the notebooks from the repository root. Encoders are downloaded from Hugging Face on first run, and the device is chosen automatically (GPU if available).
+
+M3 tests the locked M2 system with its original weights, which are not distributed: place them at `bobot/V3_seed0_resmi.pt` (the notebook checks the tensor's sha256). Once the encoders are cached, run offline to avoid network retries:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace notebooks/m3_kasus_sulit.ipynb
+```
 
 ## Results
 
@@ -83,6 +97,26 @@ Random guessing gives R@1 = 1/275 ≈ 0.0036.
 
 Tables: `results/m1/`.
 
+### M3: Hard cases (locked system, no training)
+
+The best M2 system (V3: linear residual adapter with an English teacher, seed 0, original weights) is tested on 5 images from the **dev part of the training split**. Each image gets one correct Indonesian query and two near-identical distractors: a *single-object* change (one attribute or one cultural marker) and a *structure* change (a relation with exactly the same words in a different order, or negation "dengan" → "tanpa"). Queries and hypotheses were frozen (md5) before the system was run. Image → text, P = softmax(20·cos) over the 3 candidates; a case passes when cos(correct) > cos(distractor), ties count as failures.
+
+| System | Single object passes | Structure passes | Total |
+|---|---|---|---|
+| **V3 + Indonesian query (tested)** | **2/5** | **4/5** | **6/10** |
+| M1 baseline + Indonesian query | 3/5 | 4/5 | 7/10 |
+| CLIP + English query | 4/5 | 3/5 | 7/10 |
+
+By case type (V3, Indonesian): attribute 2/3, cultural marker 0/2, relation 2/3, negation 2/2. Five images only, so these are descriptive findings, not statistics.
+
+- **Cultural markers fail, confidently:** "ondel-ondel *Bali*" gets P = 0.659 against 0.202 for the correct "*Betawi*"; "Candi *Borobudur*" beats "Candi *Prambanan*" (0.449 vs 0.334).
+- **Structure passes, but by small margins** (Δcos +0.010 to +0.023), and swapping which colour belongs to which garment fails as a near-tie. The English CLIP path fails one relation and one negation, the bag-of-words weakness of dual encoders; the adapter adds no structure passes over the baseline (4/5 vs 4/5).
+- Three of five pre-registered hypotheses were not supported; they are reported as written.
+
+**Reproducibility:** with the original weights on GPU, all 10 pass/fail decisions match the original CPU run, probabilities differ by at most 8.5e-7 and the dev score is identical (0.374954). This repo's own retrained M2 weights (GPU, not bit-identical) also pass 6/10 with the same 10 decisions. Runtime with cached encoders and embeddings: 5.2 s on GPU vs 31.8 s on CPU; one Indonesian query (encode + adapter) 2.6 ms vs 8.9 ms.
+
+Tables: `results/m3/` (the figure with dataset images appears only in the notebook output).
+
 ## Background
 
 This project started as a university group project. I rebuilt it step by step as a personal project, with help from an AI assistant.
@@ -98,3 +132,5 @@ Encoders: OpenAI CLIP ViT-B/32 and `clip-ViT-B-32-multilingual-v1`, via sentence
 ## Ringkasan
 
 Proyek ini membangun sistem **pencarian gambar ↔ teks** untuk konten budaya Indonesia dalam bahasa Indonesia dan Inggris. Encoder CLIP dipakai dalam keadaan beku. Fokus utamanya adalah ***language gap***: seberapa tertinggal pencarian dengan bahasa Indonesia dibanding bahasa Inggris, dan bagaimana cara menutupnya. Alasan tiap keputusan ada di `docs/keputusan.md`.
+
+**M3 (uji kasus sulit):** sistem terbaik M2 (V3 seed 0, bobot resmi) lolos 6 dari 10 pengecoh pada 5 gambar dev (query Indonesia, gambar→teks). Kegagalan terbesar ada pada penanda budaya (0/2, sistem yakin saat salah). Pengecoh struktur (relasi, negasi) lolos 4/5 tetapi dengan selisih kecil. Hasil di GPU identik dengan run resmi CPU untuk semua 10 keputusan lolos/gagal, dengan waktu 5,2 s berbanding 31,8 s.
