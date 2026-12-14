@@ -1,0 +1,11 @@
+pemeriksaan,status,bukti,sumber
+Gradien hanya dari bagian latih,TERVERIFIKASI,latih_v3 hanya menerima potongan latih; dev untuk early stopping; logika = M2 (verifikasi (c) sha256 identik: True),pipeline/train.py; results/m4/verifikasi_identik.json
+Hiperparameter per varian dipilih lewat dev,TERVERIFIKASI,"semua split_pemilih = dev: True; argmax rerata skor_dev {'V1': 9, 'V2': 42, 'V3': 7} = id JSON {'V1': 9, 'V2': 42, 'V3': 7} (results/m2 = run repo)",results/m2/pencarian_hiperparameter.csv; v3_pencarian_hiperparameter.csv; *konfigurasi_terpilih.json
+Pemilihan lintas varian lewat rerata skor dev,TERVERIFIKASI,"rerata skor dev konfigurasi terpilih: V3 0.3751, V1 0.3693, V2 0.3506 -> V3",results/m2/pencarian_hiperparameter.csv; v3_pencarian_hiperparameter.csv
+V3 dirancang setelah hasil val V1/V2 dilihat,"MASIH LOLOS, DIUNGKAPKAN",hipotesis_v3.md tidak ada di repo (keputusan M2); urutan ini tercatat di docs/keputusan.md dan laporan (V3 ditulis 17 Nov 2026 setelah val V1/V2 dilihat),docs/keputusan.md (M2)
+Pemakaian val lain,DICATAT,"baseline M1 dievaluasi di val; evaluasi akhir sekali per seed setelah konfigurasi dikunci; uji kepekaan B membuang 18 baris latih berdasarkan val (run audit, bukan angka utama)",results/m2/audit_leakage.csv; results/m2/audit_kepekaan.csv
+"Sistem final = V3 seed 0, bobot identik",TERVERIFIKASI,"sha256 tensor W 67a14aed41d3...; verifikasi (a)-(d) {'a': True, 'b': True, 'c': True, 'd': False}; (d) keputusan sama: True",results/m4/verifikasi_identik.json
+Random vs grouped M4 hanya memakai train,TERVERIFIKASI,train.csv saja (val dan test tidak dipakai),results/m4/split_metadata.json
+Gambar kasus sulit M3 dari dev (bagian train),TERVERIFIKASI,"5 gambar, semuanya di bagian dev: True",results/m3/kasus_sulit.csv; results/m2/dev_split.csv
+Test privat tidak dipakai untuk penyetelan,TIDAK DIJALANKAN DI REPO,"prediksi test hanya dijalankan satu kali, di luar repo ini; repo publik tidak memuat data, prediksi, atau turunan test",-
+"Duplikat gambar train/val <-> test (hash berkas, sesudah prediksi dibekukan)",TIDAK DIJALANKAN DI REPO,"prediksi test hanya dijalankan satu kali, di luar repo ini; repo publik tidak memuat data, prediksi, atau turunan test",-

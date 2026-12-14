@@ -1,0 +1,35 @@
+{
+  "waktu": "2026-12-14 15:16:54 WIB",
+  "detik": 11.5,
+  "pembekuan_aturan": {
+    "waktu": "2026-12-03 23:19:31 WIB",
+    "md5": {
+      "aturan_leakage_m4.md": "3494ce1c5889c078326b45c7a6ca05e6"
+    },
+    "catatan": "aturan dan hipotesis dibekukan sebelum eksperimen random vs grouped dijalankan"
+  },
+  "md5_kode": "e84a36076750d454682f76d9e77e4f29",
+  "lingkungan": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cu130",
+    "sentence_transformers": "6.3.0",
+    "thread_cpu": 14,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "data": "train.csv dan val.csv; test tidak dipakai",
+  "embedding": "cache/ (tidak dihitung ulang)",
+  "berkas": [
+    "leakage_ringkasan.csv",
+    "leakage_pasangan_caption.csv",
+    "leakage_pasangan_gambar.csv",
+    "leakage_hash_gambar.csv",
+    "leakage_top3_val_train.csv",
+    "leakage_checklist_penyetelan.csv"
+  ],
+  "rancangan": "audit Peran 1, diimplementasikan ulang",
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}

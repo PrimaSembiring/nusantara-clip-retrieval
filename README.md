@@ -13,7 +13,7 @@ Given a photo from Indonesian culture (food, dance, architecture, textiles, …)
 | M1: Baseline | `notebooks/m1_baseline.ipynb` | Frozen CLIP encoders, 4 retrieval directions, Recall@K / mAP@10, language gap | done |
 | M2: Adapter | `notebooks/m2_adapter.ipynb` | Small trainable adapter on the Indonesian text side | done |
 | M3: Hard cases | `notebooks/m3_kasus_sulit.ipynb` | Negation, relations, attributes, cultural markers | done |
-| M4: Evaluation | `notebooks/m4_protokol.ipynb` | Evaluation protocol and reproduction script | planned |
+| M4: Evaluation | `notebooks/m4_protokol.ipynb` | Random vs grouped split, final leakage check, prediction script | done |
 
 ## Task
 
@@ -38,16 +38,23 @@ nusantara-clip-retrieval/
 │   ├── metrics.py            #   Recall@K, mAP@10 (pessimistic ties), bootstrap CI
 │   ├── split.py              #   deterministic dev split (M2)
 │   ├── adapter.py            #   residual adapters + masked InfoNCE loss (M2)
-│   ├── train.py              #   training loop with early stopping on dev (M2)
-│   └── sistem.py             #   the locked M2 system as reusable functions: search, candidate scores (M3+)
+│   ├── train.py              #   training loop with early stopping on dev (M2, M4)
+│   ├── sistem.py             #   the locked M2 system as reusable functions: search, candidate scores (M3+)
+│   ├── verifikasi.py         #   M4: checks that the pipeline reproduces M1-M3
+│   ├── protokol.py           #   M4: random vs grouped split experiment
+│   ├── leakage.py            #   M4: final train/val leakage check
+│   ├── prediksi.py           #   M4: prediction script (submission format), dry run on dev
+│   └── __main__.py           #   M4: command line, python -m pipeline <command>
 ├── notebooks/
 │   ├── m1_baseline.ipynb     # M1: audit, embeddings, results, examples, diagnostic, verification
 │   ├── m2_adapter.ipynb      # M2: adapter variants V1-V3, seeds 0-4
-│   └── m3_kasus_sulit.ipynb  # M3: hard-case test of the locked system, verification vs original run
+│   ├── m3_kasus_sulit.ipynb  # M3: hard-case test of the locked system, verification vs original run
+│   └── m4_protokol.ipynb     # M4: evaluation protocol, random vs grouped split, leakage, prediction script
 ├── results/
 │   ├── m1/                   # aggregate tables: metrics, language gap, audit, run metadata
 │   ├── m2/                   # aggregate tables per variant and seed
-│   └── m3/                   # frozen hard-case design + result tables
+│   ├── m3/                   # frozen hard-case design + result tables
+│   └── m4/                   # frozen split/leakage plans + aggregate tables
 ├── docs/
 │   └── keputusan.md          # decision log with reasons (Indonesian)
 ├── requirements.txt
@@ -72,6 +79,15 @@ M3 tests the locked M2 system with its original weights, which are not distribut
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace notebooks/m3_kasus_sulit.ipynb
+```
+
+M4 runs the same way (`notebooks/m4_protokol.ipynb`), or step by step from the command line:
+
+```bash
+python -m pipeline verifikasi      # (a)-(d): the M4 pipeline reproduces M1-M3
+python -m pipeline split           # random vs grouped split, 30 training runs on CPU
+python -m pipeline leakage         # final train/val leakage check
+python -m pipeline dryrun          # prediction script on the dev split
 ```
 
 ## Results
@@ -117,6 +133,33 @@ By case type (V3, Indonesian): attribute 2/3, cultural marker 0/2, relation 2/3,
 
 Tables: `results/m3/` (the figure with dataset images appears only in the notebook output).
 
+### M4: Evaluation protocol (random vs grouped split, leakage, prediction script)
+
+**Protocol.** The training split (2072 pairs) is divided into *train* (1740) and *dev* (332) by an md5 hash of the normalised Indonesian caption, so identical captions always land on the same side. Dev is used for hyperparameters and early stopping, the validation split (275) only for final numbers, and the private test set only once, for a single prediction file (not part of this repository). Metrics: R@1/5/10 and mAP@10, strict mode, pessimistic ties, 5 seeds (0-4) reported as mean ± sd.
+
+**Random vs grouped split.** Training split only. *Grouped* = 3 folds by category (a category never appears in both training and test part of a fold: food 792 / five categories 641 / five categories 639); *random* = random folds of the same sizes. The locked V3 recipe is retrained on each fold (CPU, 1 thread, deterministic), 2 schemes × 3 folds × 5 seeds = 30 runs. Rules and hypotheses were frozen (md5) before running. Strict mode, all queries pooled, mean ± sd over seeds 0-4:
+
+| System · direction | Split | R@1 | R@10 | mAP@10 |
+|---|---|---|---|---|
+| V3 · ID text → image | random | 0.1949 ± 0.0038 | 0.5352 | 0.2927 ± 0.0024 |
+| V3 · ID text → image | grouped | 0.1289 ± 0.0010 | 0.3836 | 0.1993 ± 0.0008 |
+| V3 · image → ID text | random | 0.1835 ± 0.0079 | 0.5236 | 0.2800 ± 0.0064 |
+| V3 · image → ID text | grouped | 0.1174 ± 0.0025 | 0.3590 | 0.1840 ± 0.0017 |
+| baseline · ID text → image | random | 0.1187 ± 0.0032 | 0.3708 | 0.1882 ± 0.0027 |
+| baseline · ID text → image | grouped | 0.1004 | 0.3238 | 0.1602 |
+
+- **Why the gap:** grouped mAP@10 is about 0.094 lower for V3. Only about 0.028 of that is a harder gallery (the untrained baseline drops by the same amount); the rest is the adapter's gain disappearing on unseen categories: V3 − baseline mAP@10 is 0.081 / 0.105 on random folds but 0.013 / 0.039 on grouped folds (image → text / text → image). For image → ID text R@1 the adapter's gain on unseen categories is essentially zero (+0.0015).
+- **Leakage in random folds:** 2.8-3.3% of test queries have an identical Indonesian caption in the training part and 0.3-0.6% of test images have a near-duplicate (cosine ≥ 0.95); in grouped folds 0% and ≤ 0.16%. Exact duplicates explain only a small part; most of the difference is category familiarity.
+- All three pre-registered hypotheses hold in 5/5 seeds and both directions. Random split estimates performance on new photos of known categories; grouped split is the more honest number for unseen categories.
+
+**Final leakage check (train vs val).** 0 shared image ids, 0 identical files (sha256), 0 identical decoded pixels. 11 val rows have an Indonesian caption identical to a training caption (13 with word-Jaccard ≥ 0.80); 6 val images have a training image with cosine ≥ 0.95 (23 at ≥ 0.90). The candidate pairs are listed in the notebook for manual review and reported, not removed. Hyperparameter checklist: all selection on dev; V3 was designed after seeing V1/V2 validation results (disclosed).
+
+**Prediction script.** Writes the submission format (`arah,query_id,rank,hasil_id`, top-10) with the locked V3 system and validates it. Dry run on dev in all four directions: format valid and the file matches its own scores. The test-set commands (`prediksi`, `audit-hash-test`) are included but never run here.
+
+**Reproducibility:** the M4 pipeline reproduces M1-M3: validation table identical (max difference 5.6e-17), dev score of the locked weights 0.374954, retraining V3 seed 0 on CPU gives a bit-identical weight tensor (sha256 `67a14aed…`, 6.7 s), and the M3 hard-case decisions are the same 10/10 (probabilities differ ≤ 4.9e-7 because queries are encoded on GPU). Runtime: 30 training runs 159.7 s (CPU, 1 thread), leakage check 11.5 s, dry run 12.0 s (GPU encoder); whole notebook 193 s.
+
+Tables: `results/m4/` (pair lists with dataset captions and per-query ranks appear only in the notebook output).
+
 ## Background
 
 This project started as a university group project. I rebuilt it step by step as a personal project, with help from an AI assistant.
@@ -134,3 +177,5 @@ Encoders: OpenAI CLIP ViT-B/32 and `clip-ViT-B-32-multilingual-v1`, via sentence
 Proyek ini membangun sistem **pencarian gambar ↔ teks** untuk konten budaya Indonesia dalam bahasa Indonesia dan Inggris. Encoder CLIP dipakai dalam keadaan beku. Fokus utamanya adalah ***language gap***: seberapa tertinggal pencarian dengan bahasa Indonesia dibanding bahasa Inggris, dan bagaimana cara menutupnya. Alasan tiap keputusan ada di `docs/keputusan.md`.
 
 **M3 (uji kasus sulit):** sistem terbaik M2 (V3 seed 0, bobot resmi) lolos 6 dari 10 pengecoh pada 5 gambar dev (query Indonesia, gambar→teks). Kegagalan terbesar ada pada penanda budaya (0/2, sistem yakin saat salah). Pengecoh struktur (relasi, negasi) lolos 4/5 tetapi dengan selisih kecil. Hasil di GPU identik dengan run resmi CPU untuk semua 10 keputusan lolos/gagal, dengan waktu 5,2 s berbanding 31,8 s.
+
+**M4 (protokol evaluasi):** pada *grouped split* per kategori (hanya train, 5 seed), mAP@10 V3 teks ID→gambar turun dari 0,2927 (random) ke 0,1993. Sebagian kecil karena galeri sekategori lebih sulit; sebagian besar karena keuntungan adapter hilang pada kategori yang belum pernah dilihat. Pemeriksaan leakage akhir: 0 gambar identik train-val, 11 caption ID identik, 6 gambar sangat mirip (dilaporkan, tidak dibuang). Skrip prediksi lolos uji format di dev; bagian test privat tidak ada di repo ini.

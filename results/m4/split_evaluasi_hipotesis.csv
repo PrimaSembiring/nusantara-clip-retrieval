@@ -1,0 +1,4 @@
+hipotesis,metrik,seed_positif_gambar→teks ID,seed_positif_teks ID→gambar,selisih_rerata_gambar→teks ID,selisih_rerata_teks ID→gambar,status
+H1: V3 random > grouped,"mAP@10 ketat, gabungan semua query",5,5,0.09604921247778389,0.09339492553778268,terdukung
+H2: baseline random > grouped,"mAP@10 ketat, gabungan semua query",5,5,0.02789828093399522,0.027968989397560817,terdukung
+H3: (V3-baseline) random > grouped,"mAP@10 ketat, gabungan semua query",5,5,0.06815093154378868,0.06542593614022188,terdukung

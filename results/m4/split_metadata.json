@@ -1,0 +1,53 @@
+{
+  "waktu_selesai": "2026-12-14 15:16:43 WIB",
+  "detik": 159.7,
+  "lingkungan": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cu130",
+    "sentence_transformers": "6.3.0",
+    "thread_cpu": 14,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "md5_kode": "e84a36076750d454682f76d9e77e4f29",
+  "perangkat_latih": "cpu, 1 thread, deterministik",
+  "pembekuan_rencana": {
+    "waktu": "2026-12-03 22:44:34 WIB",
+    "md5": {
+      "aturan_split_m4.md": "da524b4826d692a6c436415854f4fb13",
+      "hipotesis_split_m4.md": "63deb598337f143a5d550147e5a5f2a0"
+    },
+    "catatan": "aturan dan hipotesis dibekukan sebelum eksperimen random vs grouped dijalankan"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ukuran_fold": [
+    792,
+    641,
+    639
+  ],
+  "n_pelatihan": 30,
+  "data": "train.csv saja (val dan test tidak dipakai)",
+  "berkas": [
+    "split_pembagian.csv",
+    "split_hasil_per_fold.csv",
+    "split_per_query.csv",
+    "split_run.csv",
+    "split_gabungan_per_seed.csv",
+    "split_ringkasan.csv",
+    "split_tabel_utama.csv",
+    "split_selisih_v3_baseline.csv",
+    "split_per_kategori.csv",
+    "split_indikator_leakage.csv",
+    "split_evaluasi_hipotesis.csv"
+  ],
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}

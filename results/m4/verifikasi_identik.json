@@ -1,0 +1,338 @@
+{
+  "waktu": "2026-12-14 15:14:03 WIB",
+  "lingkungan": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "cuda",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cu130",
+    "sentence_transformers": "6.3.0",
+    "thread_cpu": 14,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "sistem": "V3 linear + guru EN, seed 0 (dikunci 19 Nov 2026)",
+  "status": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": false
+  },
+  "hasil": {
+    "a": {
+      "cek": "(a) tabel val M1",
+      "split": "val (275)",
+      "seed": 0,
+      "arah": "4 arah",
+      "mode": "ketat + longgar",
+      "n_baris_cocok": 8,
+      "n_baris_acuan": 8,
+      "selisih_maks": 5.551115123125783e-17,
+      "toleransi": 1e-12,
+      "lolos": true,
+      "tabel": [
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "gambar→teks ID",
+          "mode": "ketat",
+          "R@1": 0.21454545454545454,
+          "R@5": 0.37454545454545457,
+          "R@10": 0.5054545454545455,
+          "mAP@10": 0.29237373737373734
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "gambar→teks ID",
+          "mode": "longgar",
+          "R@1": 0.21454545454545454,
+          "R@5": 0.37454545454545457,
+          "R@10": 0.5054545454545455,
+          "mAP@10": 0.29354256854256855
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "gambar→teks EN",
+          "mode": "ketat",
+          "R@1": 0.44,
+          "R@5": 0.7127272727272728,
+          "R@10": 0.8327272727272728,
+          "mAP@10": 0.5557907647907647
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "gambar→teks EN",
+          "mode": "longgar",
+          "R@1": 0.44727272727272727,
+          "R@5": 0.7127272727272728,
+          "R@10": 0.8327272727272728,
+          "mAP@10": 0.5594271284271284
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "teks ID→gambar",
+          "mode": "ketat",
+          "R@1": 0.19636363636363635,
+          "R@5": 0.41818181818181815,
+          "R@10": 0.5054545454545455,
+          "mAP@10": 0.28300000000000003
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "teks ID→gambar",
+          "mode": "longgar",
+          "R@1": 0.19636363636363635,
+          "R@5": 0.4218181818181818,
+          "R@10": 0.5054545454545455,
+          "mAP@10": 0.2835194805194805
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "teks EN→gambar",
+          "mode": "ketat",
+          "R@1": 0.38181818181818183,
+          "R@5": 0.6727272727272727,
+          "R@10": 0.7709090909090909,
+          "mAP@10": 0.5073419913419913
+        },
+        {
+          "split": "val",
+          "seed": 0,
+          "arah": "teks EN→gambar",
+          "mode": "longgar",
+          "R@1": 0.38181818181818183,
+          "R@5": 0.6727272727272727,
+          "R@10": 0.7709090909090909,
+          "mAP@10": 0.508069264069264
+        }
+      ]
+    },
+    "b": {
+      "cek": "(b) skor dev",
+      "split": "dev (bagian train, 332)",
+      "seed": 0,
+      "arah": "mAP@10 rerata gambar→teks ID dan teks ID→gambar",
+      "mode": "ketat",
+      "sidik_bobot": {
+        "berkas": "bobot/V3_seed0_resmi.pt",
+        "md5_berkas": "400188592b9c5acc71cfbaeaa30fc4f4",
+        "md5_sama_dengan_dikunci": true,
+        "sha256_tensor_W": "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf",
+        "sha256_sama_dengan_dikunci": true,
+        "norma_frobenius_W": 17.785383224487305
+      },
+      "V3": 0.37495398259705487,
+      "acuan_V3": 0.3749539825970548,
+      "selisih_V3": 5.551115123125783e-17,
+      "tanpa_adapter": 0.245281124497992,
+      "acuan_tanpa_adapter": 0.245281124497992,
+      "selisih_tanpa_adapter": 0.0,
+      "diagnostik_seri_V3": {
+        "gambar→teks ID": {
+          "seri_persis": 9,
+          "selisih_kurang_dari_1e-06": 10
+        },
+        "teks ID→gambar": {
+          "seri_persis": 0,
+          "selisih_kurang_dari_1e-06": 0
+        }
+      },
+      "toleransi": 1e-12,
+      "lolos": true
+    },
+    "c": {
+      "cek": "(c) latih ulang V3",
+      "split": "latih 1740 / dev 332 (train)",
+      "seed": 0,
+      "thread_torch": 1,
+      "perangkat_latih": "cpu",
+      "konfigurasi": {
+        "id_konfig": 7,
+        "lr": 0.0003,
+        "wd": 0.1,
+        "tau": 0.05,
+        "lam": 1.0
+      },
+      "sha256_tensor_W_ulang": "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf",
+      "sha256_dikunci": "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf",
+      "norma_frobenius_W_ulang": 17.785383224487305,
+      "norma_frobenius_dikunci": 17.785383224487305,
+      "selisih_abs_maks_W_vs_dikunci": 0.0,
+      "skor_dev_ulang": 0.37495398259705487,
+      "skor_dev_acuan": 0.37495398259705487,
+      "epoch_terbaik_ulang": 92,
+      "epoch_terbaik_acuan": 92,
+      "epoch_jalan_ulang": 112,
+      "epoch_jalan_acuan": 112,
+      "skor_latih_sub_ulang": 0.8492033610633007,
+      "skor_latih_sub_acuan": 0.8492033610633007,
+      "detik_latih": 6.7,
+      "bobot_disimpan": false,
+      "lolos": true
+    },
+    "d": {
+      "cek": "(d) tabel kasus sulit M3",
+      "split": "train (bagian dev), 5 gambar",
+      "seed": 0,
+      "arah": "gambar→teks ID (3 kandidat per gambar)",
+      "skala_softmax": 20.0,
+      "acuan": "results/m3/tabel_hasil_v3_id.csv (run M3 repo)",
+      "n_baris": 10,
+      "kolom_non_angka_sama": true,
+      "selisih_maks_kolom_angka": 4.898162989652732e-07,
+      "toleransi": 1e-12,
+      "lolos": false,
+      "keputusan_sama": true,
+      "delta_kos_terkecil_acuan": 0.0018300861120224,
+      "tabel": [
+        {
+          "no": 1,
+          "image_id": "svl_143132036",
+          "kelompok": "objek tunggal",
+          "jenis_kasus": "atribut",
+          "query_benar": "penjepit ungu di atas kue mangkok merah muda",
+          "query_pengecoh": "penjepit ungu di atas kue mangkok hijau",
+          "P_benar": 0.4662094558111889,
+          "P_pengecoh": 0.1558285753788567,
+          "delta_kos": 0.05479392409324646,
+          "lolos": true,
+          "nyaris_seri": false
+        },
+        {
+          "no": 1,
+          "image_id": "svl_143132036",
+          "kelompok": "struktur",
+          "jenis_kasus": "relasi",
+          "query_benar": "penjepit ungu di atas kue mangkok merah muda",
+          "query_pengecoh": "kue mangkok merah muda di atas penjepit ungu",
+          "P_benar": 0.4662094558111889,
+          "P_pengecoh": 0.37796196880995436,
+          "delta_kos": 0.010492071509361267,
+          "lolos": true,
+          "nyaris_seri": false
+        },
+        {
+          "no": 2,
+          "image_id": "svl_142113428",
+          "kelompok": "objek tunggal",
+          "jenis_kasus": "penanda budaya",
+          "query_benar": "penari berkostum biru di depan Candi Prambanan",
+          "query_pengecoh": "penari berkostum biru di depan Candi Borobudur",
+          "P_benar": 0.3338760398093048,
+          "P_pengecoh": 0.44878896633688525,
+          "delta_kos": -0.014789149165153503,
+          "lolos": false,
+          "nyaris_seri": false
+        },
+        {
+          "no": 2,
+          "image_id": "svl_142113428",
+          "kelompok": "struktur",
+          "jenis_kasus": "relasi",
+          "query_benar": "penari berkostum biru di depan Candi Prambanan",
+          "query_pengecoh": "Candi Prambanan di depan penari berkostum biru",
+          "P_benar": 0.3338760398093048,
+          "P_pengecoh": 0.21733499385380983,
+          "delta_kos": 0.021466493606567383,
+          "lolos": true,
+          "nyaris_seri": false
+        },
+        {
+          "no": 3,
+          "image_id": "svl_140084773",
+          "kelompok": "objek tunggal",
+          "jenis_kasus": "atribut",
+          "query_benar": "penari Jawa dengan kemben hijau dan selendang merah muda",
+          "query_pengecoh": "penari Jawa dengan kemben hijau dan selendang kuning",
+          "P_benar": 0.32466323164636735,
+          "P_pengecoh": 0.33676751951507866,
+          "delta_kos": -0.0018302202224731445,
+          "lolos": false,
+          "nyaris_seri": true
+        },
+        {
+          "no": 3,
+          "image_id": "svl_140084773",
+          "kelompok": "struktur",
+          "jenis_kasus": "relasi",
+          "query_benar": "penari Jawa dengan kemben hijau dan selendang merah muda",
+          "query_pengecoh": "penari Jawa dengan kemben merah muda dan selendang hijau",
+          "P_benar": 0.32466323164636735,
+          "P_pengecoh": 0.33856924883855405,
+          "delta_kos": -0.002097010612487793,
+          "lolos": false,
+          "nyaris_seri": true
+        },
+        {
+          "no": 4,
+          "image_id": "svl_142644547",
+          "kelompok": "objek tunggal",
+          "jenis_kasus": "atribut",
+          "query_benar": "candi batu kuno dengan pengunjung di bawah langit mendung",
+          "query_pengecoh": "candi batu kuno dengan pengunjung di bawah langit cerah",
+          "P_benar": 0.40790658845099753,
+          "P_pengecoh": 0.3340666702553751,
+          "delta_kos": 0.009984880685806274,
+          "lolos": true,
+          "nyaris_seri": true
+        },
+        {
+          "no": 4,
+          "image_id": "svl_142644547",
+          "kelompok": "struktur",
+          "jenis_kasus": "negasi",
+          "query_benar": "candi batu kuno dengan pengunjung di bawah langit mendung",
+          "query_pengecoh": "candi batu kuno tanpa pengunjung di bawah langit mendung",
+          "P_benar": 0.40790658845099753,
+          "P_pengecoh": 0.25802674129362746,
+          "delta_kos": 0.022898748517036438,
+          "lolos": true,
+          "nyaris_seri": false
+        },
+        {
+          "no": 5,
+          "image_id": "svl_146653585",
+          "kelompok": "objek tunggal",
+          "jenis_kasus": "penanda budaya",
+          "query_benar": "dua ondel-ondel Betawi besar dengan kacamata",
+          "query_pengecoh": "dua ondel-ondel Bali besar dengan kacamata",
+          "P_benar": 0.20174267450124744,
+          "P_pengecoh": 0.6594386109968475,
+          "delta_kos": -0.05921979434788227,
+          "lolos": false,
+          "nyaris_seri": false
+        },
+        {
+          "no": 5,
+          "image_id": "svl_146653585",
+          "kelompok": "struktur",
+          "jenis_kasus": "negasi",
+          "query_benar": "dua ondel-ondel Betawi besar dengan kacamata",
+          "query_pengecoh": "dua ondel-ondel Betawi besar tanpa kacamata",
+          "P_benar": 0.20174267450124744,
+          "P_pengecoh": 0.13881871450190517,
+          "delta_kos": 0.018691206350922585,
+          "lolos": true,
+          "nyaris_seri": false
+        }
+      ]
+    }
+  },
+  "embedding_beku_tidak_berubah": true,
+  "berkas_dilindungi": {
+    "n_berkas": 90,
+    "berubah": [],
+    "hilang": [],
+    "baru": []
+  },
+  "berkas_dilindungi_tidak_berubah": true,
+  "semua_lolos": false,
+  "detik": 9.7,
+  "atribusi": "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"
+}
