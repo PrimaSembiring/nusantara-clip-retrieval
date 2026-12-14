@@ -1,4 +1,4 @@
-"""Skor, peringkat, dan metrik retrieval (R@K, mAP@K) dengan seri pesimis."""
+# Skor, peringkat, R@K dan mAP@10 dengan seri pesimis
 import numpy as np 
 import pandas as pd 
 from .config import SEED, KS, K_MAP
@@ -9,8 +9,6 @@ A_ID = ("gambar→teks ID", "teks ID→gambar")     # dua arah yang disentuh ada
 
 # membuat metriknya menggunakan R@K dan mAP@K
 def metrik(S, rel, ks=KS, k_map=K_MAP):
-    """Catatan:> S: skor (n_query, n_kandidat). rel: boolean, True bila kandidat dianggap benar.
-    Skor seri diputus pesimis: kandidat salah dengan skor sama ditaruh di atas kandidat benar."""
     urut = np.lexsort((rel.astype(np.int8), -S), axis=-1)  # kunci utama: skor menurun, seri -> yang salah dulu
     rel_urut = np.take_along_axis(rel, urut, axis=1) # urutkan boolean berdasarkan index
     hasil = {f"R@{k}": float(rel_urut[:, :k].any(axis=1).mean()) for k in ks}
@@ -21,8 +19,7 @@ def metrik(S, rel, ks=KS, k_map=K_MAP):
     peringkat = rel_urut.argmax(axis=1) + 1  # peringkat kandidat benar pertama (1 = teratas)
     return hasil, peringkat
 
-# evaluasi empat arah, mode ketat dan longgar. Ti boleh sudah melewati adapter. Galeri = himpunan d itu sendiri.
-# M4: split= menandai bagian yang dievaluasi (bawaan "val" = M1/M2); caption ternormalisasi lewat _kolom_norm
+# evaluasi 4 arah, mode ketat dan longgar
 def evaluasi(E, Ti, Te, d, varian=None, seed=SEED, split="val"):
     n = len(d)
     ketat = np.eye(n, dtype=bool) # hanya pasangan aslinya yang benar
@@ -48,15 +45,13 @@ def evaluasi(E, Ti, Te, d, varian=None, seed=SEED, split="val"):
             peringkat[(nama, mode)] = r
     return pd.DataFrame(tabel), peringkat
 
-# Nilai per query dari peringkat (mode ketat, 1 jawaban benar): R@k = [rank<=k]; AP@10 = 1/rank bila rank<=10.
+# nilai per query dari peringkat (mode ketat)
 def nilai(r, metrik_):
     if metrik_.startswith("mAP"):
         return np.where(r <= K_MAP, 1.0 / r, 0.0)
     return (r <= int(metrik_.split("@")[1])).astype(float)
 
-# melihat seberapa besar ketidakpastian hasil pengukuran (indo mendekati inggris)
-# selisih besar = menunjukkan seberapa jauh performa teks indo dari teks Inggris
-# Lebar interval = menunjukkan seberapa besar ketidakpastian estimasi selisih tersebut
+# CI95 bootstrap selisih EN - ID
 def bootstrap_selisih(r_en, r_id, metrik_, n_boot=2000, seed=SEED):
     rng = np.random.default_rng(seed)
     he = nilai(r_en, metrik_)

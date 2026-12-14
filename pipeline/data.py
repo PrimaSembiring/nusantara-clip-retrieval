@@ -17,8 +17,7 @@ def muat_data(cek_gambar: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     return train, val
 
 
-# M4: caption ternormalisasi. Notebook M2 menyimpan cap_id_n / cap_en_n = caption.map(norm);
-# bila kolom itu belum ada (mis. potongan fold), dihitung dengan cara yang sama
+# caption ternormalisasi: pakai kolom cap_*_n bila ada, selain itu hitung
 def _kolom_norm(d: pd.DataFrame, kol: str) -> pd.Series:
     n = {"caption_id": "cap_id_n", "caption_en": "cap_en_n"}[kol]
     return d[n] if n in d.columns else d[kol].map(norm)

@@ -7,19 +7,15 @@ from .data import _kolom_norm
 def hash_mod100(c):
     return int(hashlib.md5(c.encode("utf-8")).hexdigest()[:8], 16) % 100
 
-# M4: aturan dev split murni (= buat_dev_split di pipeline.py resmi). Tanpa berkas, tanpa bilangan acak.
+# dev bila md5(norm(caption_id)) % 100 < persen
 def aturan_dev_split(d, persen=DEV_PERSEN):
-    """kunci = norm(caption_id); h = int(md5(kunci)[:8], 16) % 100; h < persen -> dev, selain itu latih.
-    Caption ID identik (setelah norm) selalu jatuh di bagian yang sama."""
     split = pd.DataFrame({"image_id": d["image_id"].values,
                           "hash_mod_100": _kolom_norm(d, "caption_id").map(hash_mod100).values})
     split["bagian"] = np.where(split["hash_mod_100"] < persen, "dev", "latih")
     return split
 
-# dev splitnya (M2): aturan + tulis/cocokkan berkas
+# Dev split M2: aturan + tulis/cocokkan berkas
 def buat_dev_split(train, p_split, dev_persen=DEV_PERSEN):
-    """Mengembalikan (split, idx_latih, idx_dev, tumpang).
-    p_split ditulis sekali lalu dikunci: run berikutnya hanya mencocokkan dengan aturan."""
     split = aturan_dev_split(train, dev_persen)
 
     if p_split.exists():
@@ -37,7 +33,7 @@ def buat_dev_split(train, p_split, dev_persen=DEV_PERSEN):
     assert not tumpang, "ada caption ID identik di latih dan dev"
     return split, idx_latih, idx_dev, tumpang
 
-# M4: dev split M2 dari berkas tetap, dicocokkan lagi dengan aturannya (= muat_dev_split_m2 resmi)
+# M4: dev split M2 dari berkas tetap, dicocokkan lagi dengan aturannya
 def muat_dev_split_m2(train):
     split = pd.read_csv(HASIL_M2 / "dev_split.csv")
     aturan = aturan_dev_split(train)

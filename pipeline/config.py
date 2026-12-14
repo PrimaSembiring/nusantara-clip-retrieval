@@ -51,9 +51,9 @@ BOBOT_V3_REPO = HASIL_M2 / "adapter" / "V3_seed0.pt"       # hasil latih ulang r
 MD5_BOBOT_DIKUNCI = "400188592b9c5acc71cfbaeaa30fc4f4"     # md5 berkas resmi saat sistem dikunci
 SHA256_W_DIKUNCI = "67a14aed41d3ab3984a2bbc9245793c7e84f406cc6c2fb4b47568baacd384cbf"  # sidik isi tensor W resmi
 
-# --- M4: protokol evaluasi, random vs grouped, leakage akhir, prediksi ---
+# --- M4 ---
 HASIL_M1 = REPO / "results" / "m1"
 HASIL_M4 = REPO / "results" / "m4"
 CACHE_DRYRUN = CACHE / "dryrun"            # embedding gambar dev dari berkas (dry-run prediksi); ikut di-ignore
-FROBENIUS_W_DIKUNCI = 17.785383224487305  # norma Frobenius tensor W resmi (pembanding sekunder)
+FROBENIUS_W_DIKUNCI = 17.785383224487305  # norma Frobenius tensor W terkunci (pembanding sekunder)
 ATRIBUSI = "SEA-VL Indonesian subset (KORIKA-AI/SEACrowd; Cahyawijaya et al., ACL 2025), CC BY-SA 4.0"

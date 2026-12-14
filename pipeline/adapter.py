@@ -1,5 +1,4 @@
-"""Sedikit catatan: Adapter residual di sisi teks Indonesia (V1 linear, V2 MLP) dan loss InfoNCE bermask.
-Encoder tetap beku; hanya adapter ini yang dilatih."""
+# Adapter residual teks ID (V1 linear, V2 MLP) + InfoNCE bermask
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -28,7 +27,7 @@ def n_param(model):
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 def infonce(T, E, grup, tau):
-    # T: teks ID setelah adapter (B, d). E: gambar beku (B, d). grup: nomor kelompok caption (B,).
+    # T: teks ID sesudah adapter, E: gambar, grup: kelompok caption
     logit = T @ E.T / tau
     sama = (grup[:, None] == grup[None, :]) & ~torch.eye(len(grup), dtype=torch.bool, device=grup.device)  # caption identik, bukan diri sendiri
     logit = logit.masked_fill(sama, float("-inf"))
@@ -43,7 +42,7 @@ def terapkan(model, T):
 
 
 def infonce_v3(A, B, sama, tau):
-    # InfoNCE simetris antara A dan B (baris ke-i berpasangan). sama: matriks boolean pasangan yang di-mask.
+    # InfoNCE simetris A-B; sama = pasangan yang di-mask
     logit = (A @ B.T / tau).masked_fill(sama, float("-inf"))
     y = torch.arange(len(A), device=A.device)
     return (F.cross_entropy(logit, y) + F.cross_entropy(logit.T, y)) / 2

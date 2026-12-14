@@ -1,5 +1,4 @@
-"""Pelatihan adapter: skor pemilihan di dev, loop latih dengan early stopping.
-Catatan: set CUBLAS_WORKSPACE_CONFIG=:4096:8 sebelum torch di-import bila memakai GPU (determinisme)."""
+# Pelatihan adapter dengan early stopping di dev
 import contextlib
 import hashlib
 import time
@@ -12,9 +11,9 @@ from .config import BATCH, DEVICE, MAKS_EPOCH, SABAR, LR, WD
 from .metrics import metrik
 from .data import _kolom_norm
 
+# Potongan train untuk melatih adapter (val tidak ada di sini)
 @dataclass
 class Bagian:
-    """Bagian train yang dipakai melatih adapter. Val sengaja tidak ada di sini."""
     T_lat: np.ndarray       # teks ID, bagian latih
     E_lat: np.ndarray       # gambar, bagian latih
     grup_lat: np.ndarray    # nomor kelompok caption (untuk masking InfoNCE)
@@ -25,13 +24,13 @@ class Bagian:
     grup_en: np.ndarray | None = None   # nomor kelompok caption EN (masking V3)
 
 def skor_cari(T, E):
-    # rerata mAP@10 dua arah ID, mode ketat, galeri = himpunan yang diberikan
+    # skor dev: rerata mAP@10 dua arah ID
     I = np.eye(len(T), dtype=bool)
     # gambar -> teks ID dan teks ID -> gambar, relevansi ketat
     return (metrik(E @ T.T, I)[0]["mAP@10"] + metrik(T @ E.T, I)[0]["mAP@10"]) / 2
 
 def latih(bag, varian, seed, lr, tau, wd, h=None, T_tr=None, E_tr=None, g_tr=None, device=DEVICE):
-    # Melatih satu adapter. Hanya menerima potongan TRAIN (latih untuk gradien, dev untuk early stopping).
+    # latih satu adapter (hanya potongan train)
     T_tr = bag.T_lat if T_tr is None else T_tr
     E_tr = bag.E_lat if E_tr is None else E_tr
     g_tr = bag.grup_lat if g_tr is None else g_tr
@@ -65,7 +64,7 @@ def latih(bag, varian, seed, lr, tau, wd, h=None, T_tr=None, E_tr=None, g_tr=Non
 
 # utk V3
 def latih_v3(bag, seed, tau, lam, lr=LR, wd=WD, simpan=None, device=DEVICE):
-    # simpan: indeks boolean atas baris latih yang dipakai (None = semua). Hanya potongan TRAIN yang masuk ke sini.
+    # simpan: baris latih yang dipakai (None = semua)
     simpan = np.ones(len(bag.T_lat), dtype=bool) if simpan is None else simpan
     t0 = time.perf_counter()
     torch.manual_seed(seed)
@@ -100,14 +99,11 @@ def latih_v3(bag, seed, tau, lam, lr=LR, wd=WD, simpan=None, device=DEVICE):
     return model, info
 
 
-# ===================================== M4: pelatihan V3 berparameter =====================================
-# Dipakai verifikasi (c) dan eksperimen random vs grouped. Logika pelatihan = latih_v3 di atas (tidak disalin ulang);
-# yang ditambahkan hanya pengaturan run resmi (CPU, 1 thread, deterministik) dan hiperparameter dari konfigurasi terkunci.
-# TIDAK pernah menimpa bobot sistem.
+# --- M4 ---
 
+# 1 thread + deterministik, dikembalikan sesudahnya
 @contextlib.contextmanager
 def mode_latih_v3(n_thread: int = 1):
-    """Pengaturan run V3 M2: 1 thread torch + algoritme deterministik. Dikembalikan seperti semula sesudahnya."""
     lama_thread, lama_det = torch.get_num_threads(), torch.are_deterministic_algorithms_enabled()
     torch.set_num_threads(n_thread)
     torch.use_deterministic_algorithms(True)
@@ -118,10 +114,9 @@ def mode_latih_v3(n_thread: int = 1):
         torch.use_deterministic_algorithms(lama_det)
 
 
+# Potongan latih (gradien) dan dev (early stopping)
 def siapkan_data_latih(d: pd.DataFrame, E: np.ndarray, Ti: np.ndarray, Te: np.ndarray,
                        idx_latih: np.ndarray, idx_dev: np.ndarray) -> dict:
-    """Potongan TRAIN untuk latih_v3_terkunci: latih (gradien) dan dev (early stopping). Baris d sejajar dengan E/Ti/Te.
-    Sama dengan pipeline.py resmi: T_lat, E_lat, Te_lat (guru EN), T_dev, E_dev, grup_id, grup_en, idx_sub."""
     cap_id_n, cap_en_n = _kolom_norm(d, "caption_id").values, _kolom_norm(d, "caption_en").values
     data = {"T_lat": Ti[idx_latih], "E_lat": E[idx_latih], "Te_lat": Te[idx_latih],
             "T_dev": Ti[idx_dev], "E_dev": E[idx_dev],
@@ -132,13 +127,12 @@ def siapkan_data_latih(d: pd.DataFrame, E: np.ndarray, Ti: np.ndarray, Te: np.nd
     return data
 
 
+# latih_v3 dengan hiperparameter V3 terkunci, di CPU
 def latih_v3_terkunci(data: dict, seed: int, simpan=None, n_thread: int = 1):
-    """latih_v3 dengan hiperparameter V3 yang dikunci (v3_konfigurasi_terpilih.json), di CPU, n_thread thread,
-    algoritme deterministik (= latih_v3_terkunci resmi). Tidak ada penyetelan baru."""
     from .sistem import muat_konfig_v3
     k = muat_konfig_v3()
     assert k["optimizer"] == "AdamW", k["optimizer"]
-    # latih_v3 repo membaca batch/maks_epoch/sabar dari config: pastikan sama dengan konfigurasi terkunci
+    # batch/epoch/sabar dari config harus sama dengan konfigurasi
     assert (k["batch"], k["maks_epoch"], k["sabar"]) == (BATCH, MAKS_EPOCH, SABAR), (k, BATCH, MAKS_EPOCH, SABAR)
     v = k["V3"]
     bag = Bagian(T_lat=data["T_lat"], E_lat=data["E_lat"], grup_lat=data["grup_id"], T_dev=data["T_dev"],

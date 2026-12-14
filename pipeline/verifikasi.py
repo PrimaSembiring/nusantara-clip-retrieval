@@ -1,3 +1,4 @@
+# Data: SEA-VL Indonesian subset (CC BY-SA 4.0), Cahyawijaya et al., ACL 2025
 from __future__ import annotations
 
 import hashlib
@@ -19,9 +20,8 @@ from .sistem import (md5_berkas, sha256_tensor, muat_konfig_v3, skala_v3, sidik_
 
 TOL = 1e-12   # toleransi "identik" (sama dengan pemeriksaan M1/M2)
 
-# Acuan RESMI run M2 (CPU). Di resmi dibaca dari hasil_m2/v3_pencarian_hiperparameter.csv (id_konfig 7, seed 0) dan
-# hasil_m2/v3_biaya_latih_per_seed.csv (seed 0). Berkas bernama sama di results/m2/ repo berisi run GPU, jadi BUKAN acuan.
-ACUAN_M2_RESMI = {
+# acuan run M2 (CPU) yang menghasilkan bobot terkunci
+ACUAN_M2 = {
     "skor_dev": 0.3749539825970548,            # v3_pencarian_hiperparameter.csv: skor dev V3 seed 0
     "skor_dev_awal": 0.245281124497992,        # idem: tanpa adapter (epoch 0)
     "latih_skor_dev": 0.37495398259705487,     # v3_biaya_latih_per_seed.csv seed 0
@@ -35,8 +35,8 @@ def md5_embedding(emb: dict) -> dict:
     return {k: hashlib.md5(v.tobytes()).hexdigest() for k, v in emb.items()}
 
 
+# Data, embedding dari cache, dan dev split M2
 def siapkan_data() -> dict:
-    """Data train/val + embedding beku dari cache/ + dev split M2. Embedding harus dari cache, tidak dihitung ulang."""
     train, val = muat_data(cek_gambar=(DATA / "images").exists())
     emb = muat_embedding(train, val)
     assert not WAKTU, "embedding harus berasal dari cache/ (tidak dihitung ulang)"
@@ -47,54 +47,51 @@ def siapkan_data() -> dict:
             "md5_emb_awal": md5_embedding(emb)}
 
 
+# (a) tabel val M1
 def verifikasi_a(ctx: dict) -> dict:
-    """(a) Tabel val M1 (baseline tanpa adapter, seed 0, 4 arah x ketat/longgar) = results/m1/hasil_val.csv
-    (byte-identik dengan hasil_m1/hasil_val.csv resmi)."""
     hasil, _ = evaluasi(ctx["emb"]["E_va"], ctx["emb"]["Ti_va"], ctx["emb"]["Te_va"], ctx["val"], "Baseline M1", 0, "val")
-    resmi = pd.read_csv(HASIL_M1 / "hasil_val.csv")
-    cek = hasil.merge(resmi, on=["split", "seed", "arah", "mode"], suffixes=("", "_m1"))
+    acuan = pd.read_csv(HASIL_M1 / "hasil_val.csv")
+    cek = hasil.merge(acuan, on=["split", "seed", "arah", "mode"], suffixes=("", "_m1"))
     selisih = float(max(np.abs(cek[k] - cek[k + "_m1"]).max() for k in KOL)) if len(cek) else np.inf
     return {"cek": "(a) tabel val M1", "split": "val (275)", "seed": 0, "arah": "4 arah", "mode": "ketat + longgar",
-            "n_baris_cocok": int(len(cek)), "n_baris_resmi": int(len(resmi)), "selisih_maks": selisih, "toleransi": TOL,
-            "lolos": bool(len(cek) == len(resmi) == 8 and selisih <= TOL),
+            "n_baris_cocok": int(len(cek)), "n_baris_acuan": int(len(acuan)), "selisih_maks": selisih, "toleransi": TOL,
+            "lolos": bool(len(cek) == len(acuan) == 8 and selisih <= TOL),
             "tabel": hasil[["split", "seed", "arah", "mode", *KOL]].to_dict("records")}
 
 
+# Diagnostik: query yang skor targetnya seri dengan pesaing
 def seri_target(S: np.ndarray, ambang: float = 1e-6) -> dict:
-    """Diagnostik (bukan bagian metrik): berapa query yang skor targetnya (diagonal) SERI PERSIS dengan >= 1 pesaing,
-    dan berapa yang selisihnya < ambang. Query seperti ini bisa berganti peringkat antar-mesin karena pembulatan float32."""
     t = np.diag(S)[:, None]
     lain = ~np.eye(len(S), dtype=bool)
     return {"seri_persis": int(((S == t) & lain).any(axis=1).sum()),
             f"selisih_kurang_dari_{ambang:g}": int(((np.abs(S - t) < ambang) & lain).any(axis=1).sum())}
 
 
+# (b) skor dev bobot V3 terkunci
 def verifikasi_b(ctx: dict) -> dict:
-    """(b) Skor dev V3 seed 0 dari berkas bobot = 0,374954 dan tanpa adapter = 0,245281 (acuan run M2 resmi)."""
     T_dev, E_dev = ctx["emb"]["Ti_tr"][ctx["idx_dev"]], ctx["emb"]["E_tr"][ctx["idx_dev"]]
     T_v3 = terapkan_adapter(T_dev)
     s_v3, s_base = skor_cari(T_v3, E_dev), skor_cari(T_dev, E_dev)
-    d_v3, d_base = s_v3 - ACUAN_M2_RESMI["skor_dev"], s_base - ACUAN_M2_RESMI["skor_dev_awal"]
+    d_v3, d_base = s_v3 - ACUAN_M2["skor_dev"], s_base - ACUAN_M2["skor_dev_awal"]
     return {"cek": "(b) skor dev", "split": f"dev (bagian train, {len(ctx['idx_dev'])})", "seed": 0,
             "arah": "mAP@10 rerata gambar→teks ID dan teks ID→gambar", "mode": "ketat",
             "sidik_bobot": sidik_bobot(),
-            "V3": s_v3, "acuan_V3": ACUAN_M2_RESMI["skor_dev"], "selisih_V3": d_v3,
-            "tanpa_adapter": s_base, "acuan_tanpa_adapter": ACUAN_M2_RESMI["skor_dev_awal"], "selisih_tanpa_adapter": d_base,
+            "V3": s_v3, "acuan_V3": ACUAN_M2["skor_dev"], "selisih_V3": d_v3,
+            "tanpa_adapter": s_base, "acuan_tanpa_adapter": ACUAN_M2["skor_dev_awal"], "selisih_tanpa_adapter": d_base,
             "diagnostik_seri_V3": {"gambar→teks ID": seri_target(E_dev @ T_v3.T),
                                    "teks ID→gambar": seri_target(T_v3 @ E_dev.T)},
             "toleransi": TOL, "lolos": bool(abs(d_v3) <= TOL and abs(d_base) <= TOL)}
 
 
+# (c) latih ulang V3 seed 0 -> sha256 tensor W
 def verifikasi_c(ctx: dict, n_thread: int = 1) -> dict:
-    """(c) Latih ulang V3 seed 0 dengan latih_v3_terkunci (CPU, 1 thread, seperti run M2) -> sha256 tensor W.
-    Bobot hasil latih ulang TIDAK disimpan ke berkas mana pun; sistem tetap bobot resmi."""
     data = siapkan_data_latih(ctx["train"], ctx["emb"]["E_tr"], ctx["emb"]["Ti_tr"], ctx["emb"]["Te_tr"],
                               ctx["idx_latih"], ctx["idx_dev"])
     model, info = latih_v3_terkunci(data, seed=0, n_thread=n_thread)
     W = model.W.detach().contiguous().numpy()
     sha = sha256_tensor(W)
     W_kunci = muat_adapter_v3().W.detach().numpy()
-    a = ACUAN_M2_RESMI
+    a = ACUAN_M2
     return {"cek": "(c) latih ulang V3", "split": f"latih {len(ctx['idx_latih'])} / dev {len(ctx['idx_dev'])} (train)",
             "seed": 0, "thread_torch": n_thread, "perangkat_latih": "cpu", "konfigurasi": muat_konfig_v3()["V3"],
             "sha256_tensor_W_ulang": sha, "sha256_dikunci": SHA256_W_DIKUNCI,
@@ -112,9 +109,8 @@ KOL_M3 = ["no", "image_id", "kelompok", "jenis_kasus", "query_benar", "query_pen
           "P_benar", "P_pengecoh", "delta_kos", "lolos", "nyaris_seri"]
 
 
+# Tabel kasus sulit M3 jalur V3 (ID)
 def tabel_kasus_sulit_v3(train: pd.DataFrame, E_tr: np.ndarray) -> pd.DataFrame:
-    """Logika m3_kasus_sulit.ipynb sel 13-14, jalur V3 (ID) saja: gambar→teks, P = softmax(20·kos) atas 3 kandidat.
-    Query dibaca dari results/m3/kasus_sulit.csv yang dibekukan (md5 dicek terhadap pembekuan.json)."""
     beku = json.loads((HASIL_M3 / "pembekuan.json").read_text())
     p_kasus = HASIL_M3 / "kasus_sulit.csv"
     assert md5_berkas(p_kasus) == beku["md5"]["kasus_sulit.csv"], "kasus_sulit.csv BERUBAH sesudah dibekukan"
@@ -145,20 +141,17 @@ def tabel_kasus_sulit_v3(train: pd.DataFrame, E_tr: np.ndarray) -> pd.DataFrame:
     return T[KOL_M3].reset_index(drop=True)
 
 
+# (d) tabel kasus sulit M3
 def verifikasi_d(ctx: dict) -> dict:
-    """(d) Tabel kasus sulit M3 (V3 seed 0, query ID, gambar→teks, dev) = results/m3/tabel_hasil_v3_id.csv.
-    Acuan repo = run M3 repo (encoder query di GPU), yang sudah dicocokkan dengan resmi (status lolos 10/10 sama,
-    maks |selisih P| 8,5e-7; results/m3/verifikasi_vs_resmi.csv). Butuh encoder teks ID."""
     baru = tabel_kasus_sulit_v3(ctx["train"], ctx["emb"]["E_tr"])
-    resmi = pd.read_csv(HASIL_M3 / "tabel_hasil_v3_id.csv")
+    acuan = pd.read_csv(HASIL_M3 / "tabel_hasil_v3_id.csv")
     kol_float = ["P_benar", "P_pengecoh", "delta_kos"]
     kol_lain = [k for k in KOL_M3 if k not in kol_float]
-    sama_bentuk = baru.shape == resmi.shape and list(baru.columns) == list(resmi.columns)
-    sama_lain = sama_bentuk and all((baru[k].astype(str).values == resmi[k].astype(str).values).all() for k in kol_lain)
-    selisih = float(max(np.abs(baru[k].values - resmi[k].values).max() for k in kol_float)) if sama_bentuk else np.inf
-    # repo: encoder query di GPU -> P/delta_kos bisa beda di digit ke-7 antar-run. Status ketat ("lolos", TOL) tetap
-    # dilaporkan apa adanya; "keputusan_sama" = semua kolom non-angka (termasuk lolos dan nyaris_seri) sama
-    sela = float(np.abs(resmi["delta_kos"]).min()) if sama_bentuk else np.nan
+    sama_bentuk = baru.shape == acuan.shape and list(baru.columns) == list(acuan.columns)
+    sama_lain = sama_bentuk and all((baru[k].astype(str).values == acuan[k].astype(str).values).all() for k in kol_lain)
+    selisih = float(max(np.abs(baru[k].values - acuan[k].values).max() for k in kol_float)) if sama_bentuk else np.inf
+    # GPU: angka bisa beda di digit akhir, keputusan harus sama
+    sela = float(np.abs(acuan["delta_kos"]).min()) if sama_bentuk else np.nan
     return {"cek": "(d) tabel kasus sulit M3", "split": "train (bagian dev), 5 gambar", "seed": 0,
             "arah": "gambar→teks ID (3 kandidat per gambar)", "skala_softmax": skala_v3(),
             "acuan": "results/m3/tabel_hasil_v3_id.csv (run M3 repo)",
@@ -168,9 +161,8 @@ def verifikasi_d(ctx: dict) -> dict:
             "tabel": baru.to_dict("records")}
 
 
+# md5 berkas yang tidak boleh berubah di M4
 def potret_dilindungi() -> dict[str, str]:
-    """md5 semua berkas yang TIDAK boleh berubah di M4 (dibandingkan sebelum vs sesudah run).
-    cache/: hanya *.npy di tingkat atas (embedding train/val); subfolder cache/dryrun/ dibuat M4 dan tidak dilindungi."""
     berkas = [p for d in (HASIL_M1, HASIL_M2, HASIL_M3) for p in sorted(d.rglob("*"))
               if p.is_file() and ".ipynb_checkpoints" not in p.parts]
     berkas += sorted(CACHE.glob("*.npy"))
@@ -186,10 +178,8 @@ def bandingkan_potret(sebelum: dict, sesudah: dict) -> dict:
             "hilang": sorted(set(sebelum) - set(sesudah)), "baru": sorted(set(sesudah) - set(sebelum))}
 
 
+# Simpan hasil (a)-(d) ke results/m4/verifikasi_identik.json
 def simpan_verifikasi(hasil: dict, ctx: dict, potret_awal: dict, t0: float) -> dict:
-    """Menggabungkan hasil (a)-(d) + bukti embedding beku dan berkas dilindungi tidak berubah, lalu menulis
-    results/m4/verifikasi_identik.json. Path absolut TIDAK ditulis ke berkas. Tidak ada yang 'diakali':
-    bila ada yang tidak identik, statusnya tertulis apa adanya."""
     emb_tetap = md5_embedding(ctx["emb"]) == ctx["md5_emb_awal"]
     banding = bandingkan_potret(potret_awal, potret_dilindungi())
     berkas_tetap = not (banding["berubah"] or banding["hilang"] or banding["baru"])
@@ -208,8 +198,8 @@ def simpan_verifikasi(hasil: dict, ctx: dict, potret_awal: dict, t0: float) -> d
     return laporan
 
 
+# (a)-(d) berurutan lalu simpan
 def jalankan_verifikasi(bagian=("a", "b", "c", "d")) -> dict:
-    """Versi satu perintah: (a)-(d) berurutan, lalu simpan_verifikasi."""
     t0 = time.time()
     potret_awal = potret_dilindungi()
     ctx = siapkan_data()

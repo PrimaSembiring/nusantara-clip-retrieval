@@ -11,7 +11,7 @@ from .config import (DATA, CACHE, DEVICE, MODEL_GAMBAR, MODEL_TEKS_EN, MODEL_TEK
 
 WAKTU: dict[str, float] = {}   # waktu hitung embedding (detik), kosong bila semua dibaca dari cache
 
-# simpan hasil fungsi get_model agar tidak menjalankan proses berulang kali, pakai @lru_cache
+# model dimuat sekali saja (lru_cache)
 @lru_cache(maxsize=None)
 def get_model(nama:str):
     from sentence_transformers import SentenceTransformer # memuat model NLP (CLIP) dan menghasilkan embedding
@@ -20,7 +20,7 @@ def get_model(nama:str):
     print(f'model dimuat: {nama} ({time.time() - t:.1f} s)')
     return m 
 
-# encoder data gambar; folder = tempat berkas gambar (bawaan DATA). M4: dry-run/test memberi folder eksplisit
+# encoder gambar; folder bawaan DATA
 def encode_gambar(model, files, chunk: int=128, folder=None) -> np.ndarray:
     folder = DATA if folder is None else Path(folder)
     hasil = []
@@ -39,12 +39,11 @@ def encode_teks(model, teks):
     return model.encode(list(teks), batch_size=BATCH_TEKS, convert_to_numpy=True,
                         normalize_embeddings=True, show_progress_bar=False)
 
-# membuat satu identitas utk semua data yang diproses supaya jika ada data baru, cache lama tidak digunakan karena ada perubahan data
+# identitas data: cache lama tidak terpakai bila data berubah
 def kunci_split(d: pd.DataFrame) -> str:
     return hashlib.md5("|".join(d["image_id"]).encode()).hexdigest()[:8] 
 
-# membuat path cache berdasarkan identitas tersebut, jenis embedding dan model
-# folder bawaan CACHE; M4: dry-run/test memakai folder cache terpisah
+# path cache dari identitas data, jenis embedding, dan model
 def path_cache(split: str, d: pd.DataFrame, jenis: str, model: str, folder=None) -> Path:
     folder = CACHE if folder is None else Path(folder)
     return folder / f"{split}_{kunci_split(d)}__{jenis}__{model.split('/')[-1]}.npy"
@@ -54,7 +53,7 @@ def muat_atau_hitung(path: Path, fn) -> np.ndarray:
     # cek apakah cache sudah tersedia
     if path.exists():
         return np.load(path)
-    # kalau belm tersedia proses; folder dibuat sesuai path (M4: bisa di luar CACHE)
+    # belum ada: hitung lalu simpan
     path.parent.mkdir(parents=True, exist_ok=True)
     t = time.time()
     X = fn().astype(np.float32) # memanggil fungsi fn utk melakukan embedding teks/gambar
@@ -63,13 +62,9 @@ def muat_atau_hitung(path: Path, fn) -> np.ndarray:
     print(f"dihitung {path.name} {X.shape} dalam {WAKTU[path.name]} s")
     return X
 
-"""
-Disini kita pakai lambda utk menunda pemanggilan encoder, supaya dicek terlebih dahulu
-cache dari fungsi muat_atau_hitung ada atau tidak, karena bisa saja sudah ada hasil 
-proses sebelumnya dan bisa menghemat waktu
-"""
+# lambda: encoder baru dipanggil bila cache belum ada
 def embed_split(d: pd.DataFrame, split: str, folder_cache=None, folder_data=None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    # pengaman (M4): hanya train/val yang boleh memakai cache/ bawaan; split lain (mis. test) wajib folder cache terpisah
+    # split selain train/val wajib cache terpisah
     assert folder_cache is not None or split in ("train", "val"), f"split '{split}' wajib memakai folder_cache terpisah"
     E = muat_atau_hitung(path_cache(split, d, "gambar", MODEL_GAMBAR, folder_cache),
                          lambda: encode_gambar(get_model(MODEL_GAMBAR), list(d["file"]), folder=folder_data))
@@ -81,10 +76,8 @@ def embed_split(d: pd.DataFrame, split: str, folder_cache=None, folder_data=None
     return E, Ti, Te
 
 
-# M4: semua embedding M1 dalam satu dict (kunci sama dengan pipeline.py resmi)
+# Semua embedding train/val: E = gambar, Ti = teks ID, Te = teks EN
 def muat_embedding(train: pd.DataFrame, val: pd.DataFrame) -> dict[str, np.ndarray]:
-    """Kunci: E_tr, Ti_tr, Te_tr (train) dan E_va, Ti_va, Te_va (val).
-    E = gambar, Ti = teks Indonesia, Te = teks Inggris. Semua 512 dimensi, norma L2 = 1."""
     E_tr, Ti_tr, Te_tr = embed_split(train, "train")
     E_va, Ti_va, Te_va = embed_split(val, "val")
     return {"E_tr": E_tr, "Ti_tr": Ti_tr, "Te_tr": Te_tr, "E_va": E_va, "Ti_va": Ti_va, "Te_va": Te_va}
