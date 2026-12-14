@@ -67,3 +67,15 @@ env/
 .vscode/
 .idea/
 .DS_Store
+
+# --- M4: test privat dan turunannya (repo publik) ---
+bundle-test/
+kueri-test*.csv
+galeri-test*.csv
+hasil_test_kelompok_*.csv
+pembekuan_prediksi.json
+log_prediksi.jsonl
+leakage_hash_test.json
+# --- M4: keluaran yang memuat caption dataset ---
+leakage_pasangan_caption.csv
+leakage_pasangan_gambar.csv
