@@ -15,3 +15,10 @@ def muat_data(cek_gambar: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
         assert d["image_id"].is_unique, f"{nama}: image_id tidak unik"
     assert not set(train["image_id"]) & set(val["image_id"]), "image_id sama di train dan val"
     return train, val
+
+
+# M4: caption ternormalisasi. Notebook M2 menyimpan cap_id_n / cap_en_n = caption.map(norm);
+# bila kolom itu belum ada (mis. potongan fold), dihitung dengan cara yang sama
+def _kolom_norm(d: pd.DataFrame, kol: str) -> pd.Series:
+    n = {"caption_id": "cap_id_n", "caption_en": "cap_en_n"}[kol]
+    return d[n] if n in d.columns else d[kol].map(norm)

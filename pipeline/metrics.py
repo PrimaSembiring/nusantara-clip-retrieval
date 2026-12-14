@@ -2,6 +2,10 @@
 import numpy as np 
 import pandas as pd 
 from .config import SEED, KS, K_MAP
+from .data import _kolom_norm
+
+ARAH4 = ["gambar→teks ID", "gambar→teks EN", "teks ID→gambar", "teks EN→gambar"]
+A_ID = ("gambar→teks ID", "teks ID→gambar")     # dua arah yang disentuh adapter
 
 # membuat metriknya menggunakan R@K dan mAP@K
 def metrik(S, rel, ks=KS, k_map=K_MAP):
@@ -17,17 +21,15 @@ def metrik(S, rel, ks=KS, k_map=K_MAP):
     peringkat = rel_urut.argmax(axis=1) + 1  # peringkat kandidat benar pertama (1 = teratas)
     return hasil, peringkat
 
-# evaluasi model,
-# harus punya kolom cap_id_n dan cap_en_n (caption ternormalisasi)
-
-# def evaluasi(E, Ti, Te, d):
-def evaluasi(E, Ti, Te, d, varian=None, seed=SEED):
+# evaluasi empat arah, mode ketat dan longgar. Ti boleh sudah melewati adapter. Galeri = himpunan d itu sendiri.
+# M4: split= menandai bagian yang dievaluasi (bawaan "val" = M1/M2); caption ternormalisasi lewat _kolom_norm
+def evaluasi(E, Ti, Te, d, varian=None, seed=SEED, split="val"):
     n = len(d)
     ketat = np.eye(n, dtype=bool) # hanya pasangan aslinya yang benar
-    g_id = pd.factorize(d["cap_id_n"])[0] # memberikan kode angka utk setiap nilai unik
-    g_en = pd.factorize(d["cap_en_n"])[0]
+    g_id = pd.factorize(_kolom_norm(d, "caption_id"))[0] # memberikan kode angka utk setiap nilai unik
+    g_en = pd.factorize(_kolom_norm(d, "caption_en"))[0]
     longgar_id = g_id[:, None] == g_id[None, :] # caption identik juga dianggap benar
-    longgar_en = g_en[:, None] == g_en[None, :] 
+    longgar_en = g_en[:, None] == g_en[None, :]
     arah = {
         "gambar→teks ID": (E @ Ti.T, longgar_id),
         "gambar→teks EN": (E @ Te.T, longgar_en),
@@ -39,25 +41,12 @@ def evaluasi(E, Ti, Te, d, varian=None, seed=SEED):
     for nama, (S, longgar) in arah.items():
         for mode, rel in (("ketat", ketat), ("longgar", longgar)):
             m, r = metrik(S, rel)
-            baris = {"split": "val", "seed": seed, "arah": nama, "mode": mode, **m}
+            baris = {"split": split, "seed": seed, "arah": nama, "mode": mode, **m}
             if varian is not None:
                 baris = {"varian": varian, **baris}   # kolom varian paling depan, sama dengan notebook resmi
             tabel.append(baris)
             peringkat[(nama, mode)] = r
     return pd.DataFrame(tabel), peringkat
-
-    # tabel = []
-    # peringkat = {}
-    # for nama, (S, longgar) in arah.items():
-    #     for mode, rel in (("ketat", ketat), ("longgar", longgar)):
-    #         m, r = metrik(S, rel)
-    #         tabel.append({"split" : "val",
-    #                       "seed" : SEED,
-    #                       "arah" : nama,
-    #                       "mode": mode,
-    #                       **m})
-    #         peringkat[(nama, mode)] = r
-    # return pd.DataFrame(tabel), peringkat
 
 # Nilai per query dari peringkat (mode ketat, 1 jawaban benar): R@k = [rank<=k]; AP@10 = 1/rank bila rank<=10.
 def nilai(r, metrik_):
