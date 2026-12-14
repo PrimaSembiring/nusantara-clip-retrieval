@@ -79,3 +79,5 @@ leakage_hash_test.json
 # --- M4: keluaran yang memuat caption dataset ---
 leakage_pasangan_caption.csv
 leakage_pasangan_gambar.csv
+# --- catatan kerja pribadi dan cek lokal (tidak di-commit) ---
+/lokal/
