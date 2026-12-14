@@ -12,7 +12,7 @@ import pandas as pd
 import torch
 
 from .adapter import AdapterLinear
-from .config import (REPO, DEVICE, KONFIG_V3, BOBOT_V3, MD5_BOBOT_DIKUNCI, SHA256_W_DIKUNCI,
+from .config import (REPO, DEVICE, KONFIG_V3, BOBOT_V3, MD5_BOBOT_DIKUNCI, SHA256_W_DIKUNCI, FROBENIUS_W_DIKUNCI,
                      MODEL_GAMBAR, MODEL_TEKS_EN, MODEL_TEKS_ID, BATCH_GAMBAR)
 from .embedding import get_model, encode_teks
 
@@ -30,6 +30,22 @@ SISTEM = ("V3", "baseline")            # baseline = M1 tanpa adapter
 # --- bobot adapter ---
 def md5_berkas(p) -> str:
     return hashlib.md5(Path(p).read_bytes()).hexdigest()
+
+
+# M4: sidik isi tensor (pembanding yang sah; md5 berkas berubah bila .pt disimpan ulang)
+def sha256_tensor(W) -> str:
+    W = W.detach().cpu().contiguous().numpy() if isinstance(W, torch.Tensor) else np.ascontiguousarray(W)
+    return hashlib.sha256(W.tobytes()).hexdigest()
+
+
+# M4: seluruh isi v3_konfigurasi_terpilih.json (batch, maks_epoch, sabar, optimizer, V3, kontrol_lambda_0)
+@lru_cache(maxsize=None)
+def muat_konfig_v3() -> dict:
+    return json.loads(KONFIG_V3.read_text())
+
+
+def skala_v3() -> float:
+    return 1.0 / float(muat_konfig_v3()["V3"]["tau"])    # 20; ditetapkan 26 Nov 2026, tidak disetel
 
 
 @lru_cache(maxsize=None)
@@ -58,6 +74,13 @@ def sidik_bobot(berkas: Path = BOBOT_V3) -> dict:
             "md5_sama_dengan_dikunci": md5 == MD5_BOBOT_DIKUNCI,
             "sha256_tensor_W": sha, "sha256_sama_dengan_dikunci": sha == SHA256_W_DIKUNCI,
             "norma_frobenius_W": float(np.linalg.norm(W))}
+
+
+# M4: wajib dipanggil sebelum prediksi; bobot yang dimuat HARUS tensor V3 seed 0 yang dikunci
+def pastikan_sistem_dikunci(berkas: Path = BOBOT_V3) -> dict:
+    s = sidik_bobot(berkas)
+    assert s["sha256_sama_dengan_dikunci"], f"BUKAN sistem yang dikunci: sha256 {s['sha256_tensor_W']}"
+    return s
 
 
 @torch.no_grad()
